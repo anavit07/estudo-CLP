@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ESTUDO CLP</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#060a0e;
+  --s1:#0b1520;
+  --s2:#101e2e;
+  --s3:#172640;
+  --s4:#1e3050;
+  --border:#1e3050;
+  --border2:#2a4060;
+  --text:#b0c4d8;
+  --text2:#6a8499;
+  --textbright:#ddeeff;
+  --amber:#f0a030;
+  --amberdim:rgba(240,160,48,.13);
+  --green:#2ec890;
+  --greendim:rgba(46,200,144,.13);
+  --red:#e05050;
+  --reddim:rgba(224,80,80,.13);
+  --blue:#4090d0;
+  --bluedim:rgba(64,144,208,.13);
+  --orange:#e87828;
+  --r:6px;
+  --nav:60px;
+  --hdr:50px;
+  --mono:'Courier New','Lucida Console',monospace;
+  --ui:'Trebuchet MS','Verdana',sans-serif;
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--ui);font-size:15px;overscroll-behavior:none}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(30,48,80,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(30,48,80,.25) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+
+/* ── HEADER ─────────────────────────── */
+#hdr{
+  position:fixed;top:0;left:0;right:0;height:var(--hdr);
+  background:var(--s1);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 14px;z-index:100;gap:10px;
+}
+.logo{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--amber);letter-spacing:3px}
+.logo span{color:var(--text2);font-weight:400}
+.logo-sub{font-size:10px;color:var(--text2);font-family:var(--mono);letter-spacing:1px;margin-left:auto}
+
+/* ── MAIN ───────────────────────────── */
+#main{
+  position:fixed;top:var(--hdr);left:0;right:0;bottom:var(--nav);
+  overflow-y:auto;overflow-x:hidden;z-index:1;padding:14px;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* ── NAV ────────────────────────────── */
+#nav{
+  position:fixed;bottom:0;left:0;right:0;height:var(--nav);
+  background:var(--s1);border-top:1px solid var(--border);
+  display:flex;z-index:100;
+}
+.nb{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;background:none;border:none;
+  color:var(--text2);cursor:pointer;font-size:9px;font-family:var(--ui);
+  letter-spacing:.4px;transition:color .2s;padding:4px 2px;
+}
+.nb .ni{font-size:19px;line-height:1}
+.nb.on{color:var(--amber)}
+
+/* ── COMMON COMPONENTS ──────────────── */
+.card{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.sec{font-family:var(--mono);font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;padding:11px 14px;border-radius:var(--r);border:1px solid var(--border);
+  background:var(--s3);color:var(--text);font-family:var(--ui);font-size:14px;
+  cursor:pointer;transition:all .15s;font-weight:500;
+}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--amber);color:#000;border-color:var(--amber);font-weight:700;letter-spacing:.4px}
+.btn.sec{background:var(--bluedim);color:var(--blue);border-color:var(--blue)}
+.btn.dan{background:var(--reddim);color:var(--red);border-color:var(--red)}
+.btn.suc{background:var(--greendim);color:var(--green);border-color:var(--green)}
+.mb6{margin-bottom:6px}
+.mb10{margin-bottom:10px}
+.mb14{margin-bottom:14px}
+.mb20{margin-bottom:20px}
+.row{display:flex;gap:8px}
+
+/* Progress */
+.pbar{height:4px;background:var(--s4);border-radius:2px;overflow:hidden}
+.pfill{height:100%;background:var(--amber);border-radius:2px;transition:width .4s ease}
+.pfill.g{background:var(--green)}
+.pfill.b{background:var(--blue)}
+
+/* Stats */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.sbox{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:12px;text-align:center}
+.sval{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--amber);line-height:1;margin-bottom:3px}
+.slbl{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.8px}
+
+/* ── FLASHCARD ───────────────────────── */
+#fc-wrap{perspective:900px;height:230px;cursor:pointer;margin-bottom:14px;user-select:none}
+.fc{
+  width:100%;height:100%;position:relative;
+  transform-style:preserve-3d;transition:transform .48s cubic-bezier(.4,0,.2,1);
+}
+.fc.flip{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--s2);border:1px solid var(--border);border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;text-align:center;
+}
+.face.back{transform:rotateY(180deg);border-color:var(--amber);background:var(--s3)}
+.fc-tag{position:absolute;top:10px;left:12px;font-size:9px;color:var(--text2);font-family:var(--mono);letter-spacing:1px}
+.fc-hint{position:absolute;bottom:10px;right:12px;font-size:9px;color:var(--text2);font-family:var(--mono)}
+.fc-emoji{font-size:26px;margin-bottom:10px}
+.fc-term{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--textbright);line-height:1.2}
+.fc-def{font-size:13px;line-height:1.65;color:var(--textbright)}
+
+/* Ratings */
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
+.rb{
+  padding:9px 4px;border-radius:var(--r);border:1px solid var(--border);
+  background:var(--s2);color:var(--text);font-family:var(--ui);
+  font-size:10px;cursor:pointer;text-align:center;transition:all .15s;
+}
+.rb:active{transform:scale(.94)}
+.rb .re{font-size:17px;display:block;margin-bottom:2px}
+.rb.ra{border-color:var(--red);background:var(--reddim);color:var(--red)}
+.rb.rh{border-color:#c07828;background:rgba(192,120,40,.12);color:#c07828}
+.rb.rg{border-color:var(--blue);background:var(--bluedim);color:var(--blue)}
+.rb.re2{border-color:var(--green);background:var(--greendim);color:var(--green)}
+
+/* ── QUIZ ────────────────────────────── */
+.qbox{
+  background:var(--s2);border:1px solid var(--amber);border-radius:10px;
+  padding:18px;margin-bottom:14px;min-height:90px;
+}
+.qlbl{font-size:9px;color:var(--amber);font-family:var(--mono);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px}
+.qtxt{font-size:15px;color:var(--textbright);line-height:1.5;font-weight:500}
+.qbk{font-size:9px;color:var(--text2);font-family:var(--mono);margin-top:6px}
+.qopt{
+  width:100%;padding:11px 13px;background:var(--s2);border:1px solid var(--border);
+  border-radius:var(--r);color:var(--text);font-family:var(--ui);font-size:13px;
+  text-align:left;cursor:pointer;line-height:1.45;transition:all .15s;margin-bottom:7px;
+}
+.qopt:active:not([disabled]){transform:scale(.98)}
+.qopt.ok{border-color:var(--green);background:var(--greendim);color:var(--green)}
+.qopt.no{border-color:var(--red);background:var(--reddim);color:var(--red)}
+.qopt[disabled]{cursor:default}
+
+/* ── REFERENCE ───────────────────────── */
+.srch{
+  width:100%;padding:10px 12px;background:var(--s2);border:1px solid var(--border);
+  border-radius:var(--r);color:var(--textbright);font-family:var(--ui);font-size:14px;
+  margin-bottom:10px;outline:none;
+}
+.srch:focus{border-color:var(--amber)}
+.acc{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);margin-bottom:7px;overflow:hidden}
+.acc-hdr{display:flex;align-items:center;padding:11px 13px;cursor:pointer;gap:8px}
+.acc-em{font-size:17px}
+.acc-title{font-size:13px;font-weight:600;color:var(--textbright);flex:1}
+.acc-cnt{font-size:10px;color:var(--text2);font-family:var(--mono)}
+.acc-chev{color:var(--text2);transition:transform .2s;font-size:11px}
+.acc.open .acc-chev{transform:rotate(180deg)}
+.acc-body{display:none;border-top:1px solid var(--border)}
+.acc.open .acc-body{display:block}
+.trow{padding:11px 13px;border-bottom:1px solid var(--border)}
+.trow:last-child{border-bottom:none}
+.tname{font-family:var(--mono);font-size:12px;color:var(--amber);margin-bottom:3px;font-weight:700}
+.tdef{font-size:12px;color:var(--text);line-height:1.55}
+mark{background:var(--amberdim);color:var(--amber);border-radius:2px}
+
+/* ── TEACH ───────────────────────────── */
+.teach-card{
+  background:var(--s2);border:1px solid var(--border);border-radius:10px;
+  padding:18px;margin-bottom:12px;text-align:center;
+}
+.teach-term{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--amber);margin-bottom:5px}
+.teach-blk{font-size:10px;color:var(--text2);font-family:var(--mono)}
+.teach-ta{
+  width:100%;min-height:110px;padding:11px;background:var(--s1);
+  border:1px solid var(--border);border-radius:var(--r);color:var(--textbright);
+  font-family:var(--ui);font-size:14px;resize:vertical;outline:none;margin-bottom:9px;line-height:1.5;
+}
+.teach-ta:focus{border-color:var(--amber)}
+.teach-res{
+  background:var(--s3);border:1px solid var(--border);border-radius:var(--r);
+  padding:13px;margin-bottom:10px;line-height:1.65;font-size:13px;
+}
+.teach-res.ai{border-color:var(--blue);background:var(--bluedim);color:var(--textbright)}
+.teach-res.ref{border-color:var(--amber)}
+.res-lbl{font-size:9px;font-family:var(--mono);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px}
+
+/* ── SETTINGS ────────────────────────── */
+.slabel{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:1px;font-family:var(--mono);margin-bottom:4px;display:block}
+.sinput{
+  width:100%;padding:10px 11px;background:var(--s1);border:1px solid var(--border);
+  border-radius:var(--r);color:var(--textbright);font-family:var(--mono);font-size:12px;
+  margin-bottom:12px;outline:none;
+}
+.sinput:focus{border-color:var(--amber)}
+
+/* ── SUMMARY ─────────────────────────── */
+.sumbox{
+  background:var(--s2);border:1px solid var(--green);border-radius:10px;
+  padding:22px;text-align:center;margin-bottom:14px;
+}
+.sumbig{font-family:var(--mono);font-size:52px;color:var(--amber);font-weight:700;line-height:1}
+.sumsub{font-size:10px;color:var(--text2);margin-top:4px;letter-spacing:1.5px;text-transform:uppercase}
+
+/* ── BLOCK PROGRESS ──────────────────── */
+.bprow{display:flex;align-items:center;gap:7px;margin-bottom:5px;font-size:11px}
+.bplbl{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+.bppct{font-family:var(--mono);font-size:10px;color:var(--text2);min-width:28px;text-align:right}
+
+/* ── TOAST ───────────────────────────── */
+#toast{
+  position:fixed;bottom:calc(var(--nav) + 10px);left:50%;
+  transform:translateX(-50%) translateY(16px);
+  background:var(--s3);border:1px solid var(--border2);border-radius:20px;
+  padding:7px 16px;font-size:12px;color:var(--textbright);
+  opacity:0;transition:all .28s;z-index:300;white-space:nowrap;pointer-events:none;
+}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── MISC ────────────────────────────── */
+.empty{text-align:center;padding:36px 16px}
+.empty .ei{font-size:38px;margin-bottom:10px}
+.empty .et{font-size:15px;color:var(--textbright);margin-bottom:5px}
+.empty .es{font-size:12px;color:var(--text2);line-height:1.5}
+.chip{
+  display:inline-block;padding:2px 7px;border-radius:10px;font-size:9px;
+  font-family:var(--mono);font-weight:700;vertical-align:middle;margin-left:3px;
+}
+.chip.a{background:var(--amberdim);color:var(--amber)}
+.chip.g{background:var(--greendim);color:var(--green)}
+.chip.r{background:var(--reddim);color:var(--red)}
+.sdot{width:6px;height:6px;border-radius:50%;background:var(--text2);display:inline-block;margin-right:5px}
+.sdot.ok{background:var(--green)}
+.sdot.err{background:var(--red)}
+.sdot.spin{background:var(--amber);animation:pulse 1s infinite}
+.spinner{width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--amber);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+</style>
+</head>
+<body>
+
+<div id="hdr">
+  <div class="logo">ESTUDO<span>.</span>CLP</div>
+  <div class="logo-sub" id="hsub">SISTEMA DE REVISÃO</div>
+</div>
+
+<main id="main"></main>
+
+<nav id="nav">
+  <button class="nb on" onclick="go('dash')" data-s="dash"><span class="ni">⬡</span>Painel</button>
+  <button class="nb" onclick="go('fc')" data-s="fc"><span class="ni">⧉</span>Cards</button>
+  <button class="nb" onclick="go('quiz')" data-s="quiz"><span class="ni">◈</span>Quiz</button>
+  <button class="nb" onclick="go('ref')" data-s="ref"><span class="ni">≡</span>Referência</button>
+  <button class="nb" onclick="go('teach')" data-s="teach"><span class="ni">◎</span>Ensinar</button>
+  <button class="nb" onclick="go('cfg')" data-s="cfg"><span class="ni">⚙</span>Config</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   DATA — 13 blocos, ~80 cards
+══════════════════════════════════════════════════════════ */
+const BD=[
+{id:'clp',emoji:'🔌',title:'CLP — Básico',cards:[
+  {t:'CLP',d:'Controlador Lógico Programável — computador industrial que executa lógica de controle em tempo real, substituindo relés e contatores em automação industrial.'},
+  {t:'CPU do CLP',d:'Unidade Central de Processamento — executa o programa, processa entradas/saídas e gerencia a comunicação do controlador.'},
+  {t:'Ciclo de varredura (scan)',d:'Ciclo contínuo: 1) lê entradas → 2) executa programa → 3) atualiza saídas. Tempo típico: 1–100ms. Toda lógica roda dentro desse ciclo.'},
+  {t:'Entradas digitais (I)',d:'Sinais binários (0/1) recebidos de sensores, botões e chaves. Endereçados como I0.0, I0.1... Alimentação típica 24Vcc.'},
+  {t:'Saídas digitais (Q)',d:'Sinais binários enviados a atuadores, relés e lâmpadas. Endereçados como Q0.0, Q0.1... Ativados pela lógica do programa.'},
+  {t:'Alimentação 24Vcc',d:'Tensão padrão CC nas I/O digitais industriais. Pertence à categoria SELV (Safety Extra Low Voltage) — segura e compatível com sensores de campo.'},
+  {t:'Módulos de expansão',d:'Módulos acoplados ao CLP base para ampliar capacidade: mais I/O digitais, entradas analógicas, comunicação Ethernet, contadores rápidos, etc.'},
+  {t:'Endereçamento I0.0 / Q0.0',d:'Letra = tipo (I=entrada, Q=saída, M=memória). Primeiro número = byte (0–n). Segundo número = bit (0–7). Ex: I1.3 = byte 1, bit 3 das entradas.'},
+]},
+{id:'io',emoji:'⚡',title:'Entradas e Saídas',cards:[
+  {t:'Sinal digital',d:'Sinal binário com dois estados: 0 (falso/desenergizado) ou 1 (verdadeiro/energizado). Botões, sensores fim-de-curso, relés de proteção.'},
+  {t:'Sinal analógico 4–20mA',d:'Corrente contínua proporcional à grandeza medida. 4mA = mínimo, 20mA = máximo. Resistente a ruído EMI, padrão industrial para distâncias longas.'},
+  {t:'Sinal analógico 0–10V',d:'Tensão proporcional à grandeza. 0V = mínimo, 10V = máximo. Usado em inversores de frequência e alguns transmissores de processo.'},
+  {t:'Sensor PNP',d:'Saída "source": fornece tensão positiva (+24V) quando ativo. Conecta ao positivo. Comum na Europa e CLPs Schneider/Siemens.'},
+  {t:'Sensor NPN',d:'Saída "sink": drena corrente para 0V quando ativo. Conecta ao negativo. Comum em equipamentos asiáticos e sensores japoneses.'},
+  {t:'Atuadores',d:'Dispositivos acionados pelo CLP: relé eletromecânico, válvula solenóide, motor CC, cilindro pneumático, inversor de frequência, servo drive.'},
+  {t:'Isolação galvânica',d:'Separação elétrica entre CLP e campo via optoacopladores. Protege contra surtos, ruído EMI e diferenças de potencial entre massas.'},
+  {t:'Conversão A/D (analógico→digital)',d:'Módulo converte sinal contínuo em valor numérico processável. Ex: 4–20mA → 0–27648 (S7-1200). Resolução típica: 12–16 bits.'},
+  {t:'Conversão D/A (digital→analógico)',d:'Módulo converte valor numérico do programa em sinal contínuo para controle: setpoint de inversor, controle de válvula proporcional.'},
+]},
+{id:'ladder',emoji:'📊',title:'Lógica Ladder (LD)',cards:[
+  {t:'Contato NA (Normalmente Aberto)',d:'Passa corrente lógica somente quando variável = 1. Símbolo: ─┤ ├─. Equivale a contato aberto de relé que fecha com bobina energizada.'},
+  {t:'Contato NF (Normalmente Fechado)',d:'Passa corrente lógica quando variável = 0. Símbolo: ─┤/├─. Inverte a lógica. Ex: botão STOP e proteções são NF na lógica.'},
+  {t:'Bobina (coil)',d:'Saída do rung: atribui 1 à variável quando há continuidade lógica. Símbolo: ─( )─. Equivale à bobina do relé.'},
+  {t:'Selagem (auto-retenção)',d:'Contato NA da variável de saída em paralelo com o botão START. Mantém circuito energizado após soltar START. Padrão universal de start/stop.'},
+  {t:'Intertravamento',d:'Contato NF da variável A no rung de B e vice-versa. Impede acionamento simultâneo de funções conflitantes (ex: dois sentidos de motor ao mesmo tempo).'},
+  {t:'Rung',d:'Linha horizontal de lógica no Ladder. Equivale a uma linha do diagrama elétrico. Contém condições (contatos) e resultado (bobina ou bloco funcional).'},
+]},
+{id:'timers',emoji:'⏱️',title:'Temporizadores',cards:[
+  {t:'TON — Timer On-Delay',d:'Saída Q ativa após IN ficar TRUE por tempo PT. Reseta quando IN vai a FALSE. Ex: liga ventilador 5s após start do motor.'},
+  {t:'TOF — Timer Off-Delay',d:'Saída Q desativa somente após IN ficar FALSE por tempo PT. Ex: ventilador continua 30s após desligar máquina para resfriar.'},
+  {t:'TP — Timer Pulse',d:'Gera pulso de duração exata PT na borda de subida de IN. Não interrompido por variações em IN durante o pulso.'},
+  {t:'Base de tempo',d:'Resolução do temporizador — menor incremento mensurável. Tipicamente T#1ms, T#10ms, T#100ms, T#1s. Declarado no tipo de dado TIME.'},
+  {t:'ET — Elapsed Time',d:'Valor atual do temporizador: tempo acumulado desde que IN ficou TRUE. Comparável durante contagem para lógica intermediária (ex: alarmes progressivos).'},
+]},
+{id:'counters',emoji:'🔢',title:'Contadores',cards:[
+  {t:'CTU — Counter Up',d:'Contador crescente: CV++ a cada borda de subida em CU. Saída QU = TRUE quando CV ≥ PV. Resetado pela entrada R (CV=0).'},
+  {t:'CTD — Counter Down',d:'Contador decrescente: CV-- a cada pulso em CD. Saída QD = TRUE quando CV ≤ 0. Carregado pela entrada LD.'},
+  {t:'CTUD — Counter Up-Down',d:'Bidirecional: CU incrementa, CD decrementa. QU ativa quando CV ≥ PV, QD quando CV ≤ 0. Útil para controle de estoque e posição.'},
+  {t:'Reset (R) do contador',d:'Entrada R força CV = 0 e desativa Q. Necessário para reiniciar contagem: início de turno, novo ciclo, reset de falha.'},
+  {t:'CV — Current Value',d:'Valor atual do contador — incrementado ou decrementado a cada pulso. Monitorável e comparável para lógicas intermediárias.'},
+  {t:'PV — Preset Value',d:'Valor alvo do contador. Quando CV atinge PV, saída Q ativa. Parametrizável em runtime por registrador ou constante.'},
+]},
+{id:'sr',emoji:'🔁',title:'Set / Reset',cards:[
+  {t:'Latch (memória de bit)',d:'Bit que mantém estado (0 ou 1) mesmo após condição de ativação desaparecer. Implementado com bobinas S/R ou auto-retenção Ladder.'},
+  {t:'Bobina Set (S)',d:'Quando energizada, força bit a 1 e mantém assim mesmo sem corrente no rung. Memória persistente até Reset explícito.'},
+  {t:'Bobina Reset (R)',d:'Quando energizada, força bit a 0. Desfaz o Set. Se S e R ativados no mesmo scan, depende da ordem dos rungs (último vence).'},
+  {t:'Estado persistente',d:'Característica do latch S/R: valor mantido independentemente das entradas. Mudança só por comando explícito de Set ou Reset.'},
+]},
+{id:'edge',emoji:'〜',title:'Borda de Sinal',cards:[
+  {t:'Borda de subida (R_TRIG)',d:'Detecta transição 0→1. Gera pulso TRUE de exatamente 1 scan. Aplicações: contar peças, iniciar sequências, registrar eventos pontuais.'},
+  {t:'Borda de descida (F_TRIG)',d:'Detecta transição 1→0. Gera pulso de 1 scan. Aplicações: fim de movimento, liberação de botão, detecção de falta de sinal.'},
+  {t:'Pulso único (1 scan)',d:'Sinal TRUE por apenas 1 ciclo de varredura (~1ms). Garante ação executada uma única vez por evento, sem repetição no próximo scan.'},
+  {t:'Detecção de transição',d:'Técnica: comparar estado atual com estado anterior do bit (armazenado em M). Diferença indica borda — fundamental para eventos por pulso.'},
+]},
+{id:'mem',emoji:'🧠',title:'Memória e Dados',cards:[
+  {t:'Bits internos (M)',d:'Variáveis de bit sem I/O físico. Usados como flags auxiliares, memórias de estado, semáforos de sequência e bits de controle interno.'},
+  {t:'MW — Memory Word (16 bits)',d:'Registrador inteiro 16 bits: INT (-32768 a 32767) ou UINT (0 a 65535). Ex: MW10 para armazenar contagem de peças ou setpoints.'},
+  {t:'MD — Memory Double Word (32 bits)',d:'Registrador 32 bits: DINT para inteiros longos ou REAL para ponto flutuante. Ex: MD20 = temperatura em graus (ex: 23.45).'},
+  {t:'Flags de sistema',d:'Bits de status do CLP: first scan (ativo apenas no 1º ciclo), clocks (0.5Hz, 1Hz, 10Hz), bit de erro. Variam conforme fabricante.'},
+  {t:'Retentividade',d:'Manter valor de variável após queda de energia. Implementado com EEPROM interna, supercapacitor ou bateria de backup. Configurável por variável.'},
+  {t:'Mapa de memória',d:'Organização das variáveis: I (entradas físicas), Q (saídas físicas), M (memória interna), DB (blocos de dados), T (timers), C (contadores).'},
+]},
+{id:'langs',emoji:'🖥️',title:'Linguagens IEC 61131-3',cards:[
+  {t:'Ladder (LD)',d:'Linguagem gráfica que simula diagrama elétrico de relés. Mais usada no Brasil. Intuitiva para eletricistas. Ideal para lógica de intertravamento.'},
+  {t:'FBD — Function Block Diagram',d:'Blocos funcionais interconectados por linhas de sinal. Visual e intuitivo para processos com PID, controle analógico e regulagem.'},
+  {t:'ST — Structured Text',d:'Linguagem textual similar a Pascal/C. Permite algoritmos complexos, matemática, laços FOR/WHILE, condicionais. Ideal para cálculos e receitas.'},
+  {t:'SFC — Sequential Function Chart (Grafcet)',d:'Representa sequências com etapas e transições em diagrama. Perfeito para processos sequenciais: ciclos de máquina, robótica.'},
+  {t:'IL — Instruction List',d:'Linguagem textual de baixo nível, tipo Assembly. Obsoleta na IEC 61131-3 ed. 3, mas ainda encontrada em equipamentos antigos.'},
+  {t:'Norma IEC 61131-3',d:'Padrão internacional que define as 5 linguagens de programação de CLPs (LD, FBD, ST, IL, SFC), tipos de dados comuns e estrutura de POUs.'},
+]},
+{id:'grafcet',emoji:'🔄',title:'Grafcet / SFC',cards:[
+  {t:'Etapa (step)',d:'Estado estável do processo. Representada por retângulo numerado. Etapa inicial = retângulo duplo. Uma ou mais etapas ativas por vez.'},
+  {t:'Transição',d:'Condição lógica entre etapas. Quando TRUE e etapa anterior ativa → desativa anterior e ativa próxima. Representada por linha horizontal.'},
+  {t:'Ações de etapa',d:'Comportamentos enquanto etapa ativa: N (normal — ativo enquanto etapa), S (set — permanente), R (reset), L (limitada no tempo), D (retardada).'},
+  {t:'Sequência alternativa (OR)',d:'Divergência: múltiplos caminhos possíveis após uma etapa. Apenas um é tomado conforme a transição verdadeira. Linhas oblíquas simples.'},
+  {t:'Sequência paralela (AND)',d:'Divergência simultânea: múltiplos caminhos ativos ao mesmo tempo. Convergência AND reúne os caminhos quando todos concluídos. Linhas duplas.'},
+  {t:'Automação por estados',d:'Paradigma: sistema sempre em estado definido, transitando por condições. Mais legível que cascata elétrica para sequências complexas.'},
+]},
+{id:'eco',emoji:'🧰',title:'EcoStruxure Machine Expert',cards:[
+  {t:'Criação de projeto',d:'Novo projeto: definir nome, selecionar CLP alvo (M221/M241/M251/LMC058), versão firmware e idioma. Estrutura base criada automaticamente.'},
+  {t:'Configuração de hardware',d:'Mapear hardware na árvore: CPU principal, slots de expansão (DI/DO digitais, AI analógicos), módulos de comunicação (Ethernet, Serial CANopen).'},
+  {t:'Compilação e Download',d:'F7 para compilar (Build), conectar via USB ou Ethernet, transferir (Download). CLP entra em RUN. Verificar sem erros antes de transferir.'},
+  {t:'Monitoramento online',d:'Modo "Connected": valores em tempo real — estado de contatos/bobinas, ET de timers, CV de contadores, valores analógicos. Sem alterar programa.'},
+  {t:'Debug e Force Values',d:'Forçar variável a 0 ou 1 para testar lógica sem sinal físico. Watch list para monitorar grupo de variáveis. Útil na comissionagem.'},
+]},
+{id:'meth',emoji:'⚙️',title:'Métodos de Programação',cards:[
+  {t:'Lógica combinacional',d:'Saída depende APENAS do estado atual das entradas, sem memória. Ex: alarme acende SE pressão alta E temperatura alta. Sem histórico.'},
+  {t:'Lógica sequencial',d:'Saída depende das entradas E do estado interno anterior (tem memória). Ex: sequência de etapas, ciclo automático de máquina.'},
+  {t:'Function Block (FB)',d:'Bloco reutilizável com memória interna. Cada instância tem área de dados própria. Ex: FB_Motor instanciado para motor 1, 2 e 3 independentemente.'},
+  {t:'Function (FC)',d:'Bloco reutilizável SEM memória interna. Calcula resultado a partir de entradas. Ex: FC_CalculaTempo, FC_EscalaAnalogico.'},
+  {t:'Modularização',d:'Dividir programa em FBs e FCs independentes. Facilita manutenção, teste unitário, reutilização entre projetos e trabalho em equipe.'},
+]},
+{id:'app',emoji:'🏭',title:'Aplicação Prática Industrial',cards:[
+  {t:'Start/Stop de motor',d:'Circuito base: START(NA) paralelo com selagem + STOP(NF) em série + bobina MOTOR. Padrão absoluto e ponto de partida de toda automação.'},
+  {t:'Intertravamento de segurança',d:'Verifica pré-condições: porta fechada AND pressão ok AND sem falha AND permissão → autoriza partida. Nunca contornar em produção.'},
+  {t:'Automação de esteira',d:'Sensor entrada detecta peça → motor liga → sensor saída confirma passagem → contador++ → lógica de acumulação → controle de gap.'},
+  {t:'Sequência de máquina (ciclo)',d:'Etapas: aguardar peça → avançar cilindro → apertar → perfurar → temporizador → recuar → ejetar → aguardar próxima. Grafcet ideal.'},
+  {t:'Alarmes e falhas',d:'Set bit de falha → acionar sirene → intertrava processo → acende sinalizador → registra evento com timestamp → aguarda reset operador.'},
+]},
+];
+
+/* ══════════════════════════════════════════════════════════
+   SM-2 Algoritmo de repetição espaçada
+══════════════════════════════════════════════════════════ */
+function sm2(card,q){
+  // q: 1=errei, 2=difícil, 3=bom, 4=fácil
+  let {interval:iv,repetitions:rep,easeFactor:ef}=card;
+  if(q===1){iv=1;rep=0;}
+  else if(q===2){iv=Math.max(1,iv);/* rep stays */}
+  else if(q===3){
+    if(rep===0)iv=1;else if(rep===1)iv=4;else iv=Math.round(iv*ef);
+    rep++;
+  }else{
+    if(rep===0)iv=3;else if(rep===1)iv=7;else iv=Math.round(iv*ef*1.3);
+    rep++;ef=Math.min(3,ef+0.1);
+  }
+  return{...card,interval:iv,repetitions:rep,easeFactor:ef,
+    nextReview:Date.now()+iv*864e5,lastReview:Date.now(),
+    totalReviews:(card.totalReviews||0)+1,
+    correctReviews:(card.correctReviews||0)+(q>=3?1:0)};
+}
+
+/* ══════════════════════════════════════════════════════════
+   STATE & STORAGE
+══════════════════════════════════════════════════════════ */
+const S={
+  cards:[],
+  stats:{totalReviewed:0,studyDays:[],quizOk:0,quizTotal:0},
+  cfg:{n8nUrl:'',apiKey:'',dailyGoal:20},
+  syncStatus:'idle',
+  // screen sessions
+  fc:{queue:[],idx:0,flipped:false,ok:0,tot:0},
+  quiz:{q:null,opts:[],sel:null,score:0,tot:0,type:'term'},
+  teach:{card:null,text:'',revealed:false,fb:null,loading:false},
+  ref:{search:'',expanded:null},
+};
+
+function loadS(){
+  try{
+    const c=localStorage.getItem('clp4_cards');
+    if(c)S.cards=JSON.parse(c);else initCards();
+    // add any missing cards on version bump
+    const ids=new Set(S.cards.map(c=>c.id));
+    BD.forEach(b=>b.cards.forEach((card,i)=>{
+      const id=`${b.id}_${i}`;
+      if(!ids.has(id))S.cards.push(mkCard(b,card,i));
+    }));
+    const st=localStorage.getItem('clp4_stats');
+    if(st)S.stats={...S.stats,...JSON.parse(st)};
+    const cf=localStorage.getItem('clp4_cfg');
+    if(cf)S.cfg={...S.cfg,...JSON.parse(cf)};
+  }catch(e){initCards();}
+}
+function mkCard(b,card,i){
+  return{id:`${b.id}_${i}`,blockId:b.id,blockTitle:b.title,blockEmoji:b.emoji,
+    term:card.t,def:card.d,interval:0,repetitions:0,easeFactor:2.5,
+    nextReview:Date.now(),lastReview:null,totalReviews:0,correctReviews:0};
+}
+function initCards(){
+  S.cards=[];
+  BD.forEach(b=>b.cards.forEach((card,i)=>S.cards.push(mkCard(b,card,i))));
+  saveCards();
+}
+function saveCards(){try{localStorage.setItem('clp4_cards',JSON.stringify(S.cards));}catch(e){}}
+function saveStats(){try{localStorage.setItem('clp4_stats',JSON.stringify(S.stats));}catch(e){}}
+function saveCfg(){try{localStorage.setItem('clp4_cfg',JSON.stringify(S.cfg));}catch(e){}}
+
+/* ══════════════════════════════════════════════════════════
+   COMPUTED
+══════════════════════════════════════════════════════════ */
+const now=()=>Date.now();
+const due=()=>S.cards.filter(c=>c.nextReview<=now());
+const mastered=()=>S.cards.filter(c=>c.repetitions>=3&&c.interval>=7);
+const byBlock=id=>S.cards.filter(c=>c.blockId===id);
+
+function streak(){
+  const days=[...new Set(S.stats.studyDays||[])].sort();
+  if(!days.length)return 0;
+  const today=new Date().toDateString();
+  const yesterday=new Date(now()-864e5).toDateString();
+  if(days[days.length-1]!==today&&days[days.length-1]!==yesterday)return 0;
+  let s=1;
+  for(let i=days.length-2;i>=0;i--){
+    const diff=(new Date(days[i+1])-new Date(days[i]))/864e5;
+    if(diff<=1.5)s++;else break;
+  }
+  return s;
+}
+
+function markStudyDay(){
+  const today=new Date().toDateString();
+  if(!S.stats.studyDays)S.stats.studyDays=[];
+  if(!S.stats.studyDays.includes(today)){
+    S.stats.studyDays.push(today);
+    if(S.stats.studyDays.length>365)S.stats.studyDays.shift();
+    saveStats();
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   DOM HELPERS
+══════════════════════════════════════════════════════════ */
+const $=id=>document.getElementById(id);
+function html(h){$('main').innerHTML=h;}
+function toast(msg,d=2200){
+  const t=$('toast');t.textContent=msg;t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),d);
+}
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+/* ══════════════════════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════════════════════ */
+function go(screen){
+  document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.s===screen));
+  render[screen]();
+}
+
+/* ══════════════════════════════════════════════════════════
+   RENDER — DASHBOARD
+══════════════════════════════════════════════════════════ */
+const render={
+
+dash(){
+  const d=due().length,m=mastered().length,tot=S.cards.length;
+  const str=streak();
+  const qpct=S.stats.quizTotal>0?Math.round(S.stats.quizOk/S.stats.quizTotal*100):0;
+  const mpct=Math.round(m/tot*100);
+
+  const bprogress=BD.map(b=>{
+    const cards=byBlock(b.id);
+    const bm=cards.filter(c=>c.repetitions>=3&&c.interval>=7).length;
+    const pct=cards.length?Math.round(bm/cards.length*100):0;
+    return`<div class="bprow">
+      <span>${b.emoji}</span>
+      <span class="bplbl">${b.title}</span>
+      <div class="pbar" style="flex:1;margin:0">
+        <div class="pfill g" style="width:${pct}%"></div>
+      </div>
+      <span class="bppct">${pct}%</span>
+    </div>`;
+  }).join('');
+
+  const syncEl=S.cfg.n8nUrl?`
+    <div class="card" style="display:flex;align-items:center;gap:8px;margin-top:0">
+      <span class="sdot ${S.syncStatus==='ok'?'ok':S.syncStatus==='err'?'err':S.syncStatus==='spin'?'spin':''}"></span>
+      <span style="font-size:11px;color:var(--text2);font-family:var(--mono);flex:1">SYNC N8N</span>
+      <button class="btn sec" style="width:auto;padding:5px 11px;font-size:11px" onclick="syncN8n()">↑ SYNC</button>
+    </div>`:'';
+
+  $('hsub').textContent=`${tot} CARDS · ${BD.length} BLOCOS`;
+
+  html(`
+    <div class="sec">▸ STATUS DO SISTEMA</div>
+    <div class="sgrid">
+      <div class="sbox"><div class="sval">${d}</div><div class="slbl">Para revisar</div></div>
+      <div class="sbox"><div class="sval">${m}</div><div class="slbl">Dominados</div></div>
+      <div class="sbox"><div class="sval">${str}</div><div class="slbl">Dias seguidos</div></div>
+      <div class="sbox"><div class="sval">${qpct}%</div><div class="slbl">Acerto quiz</div></div>
+    </div>
+
+    <div class="card mb14">
+      <div class="sec">▸ PROGRESSO TOTAL</div>
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:7px">
+        <div class="pbar" style="flex:1"><div class="pfill" style="width:${mpct}%"></div></div>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--text2)">${m}/${tot}</span>
+      </div>
+      <div style="font-size:11px;color:var(--text2)">${tot-m} em revisão · ${tot} total · ${mpct}% dominado</div>
+    </div>
+
+    ${d>0?
+      `<button class="btn pri mb10" onclick="go('fc')">▶ Revisar agora — ${d} card${d!==1?'s':''} pendente${d!==1?'s':''}</button>`
+    :`<div class="card mb10" style="border-color:var(--green);text-align:center">
+        <div style="font-size:18px;margin-bottom:3px">✓</div>
+        <div style="color:var(--green);font-size:12px;font-family:var(--mono)">REVISÃO DO DIA COMPLETA</div>
+      </div>`}
+
+    <div class="row mb14">
+      <button class="btn sec" style="flex:1" onclick="go('quiz')">◈ Quiz</button>
+      <button class="btn" style="flex:1" onclick="go('teach')">◎ Ensinar</button>
+    </div>
+
+    <div class="card mb10">
+      <div class="sec">▸ PROGRESSO POR BLOCO</div>
+      ${bprogress}
+    </div>
+
+    ${syncEl}
+  `);
+},
+
+/* ══════════════════════════════════════════════════════════
+   RENDER — FLASHCARDS
+══════════════════════════════════════════════════════════ */
+fc(){
+  const d=due();
+  if(d.length===0){
+    html(`
+      <div class="empty">
+        <div class="ei">✓</div>
+        <div class="et" style="color:var(--green)">Revisão em dia!</div>
+        <div class="es">Nenhum card pendente agora. O algoritmo vai trazer novos conforme o espaçamento.</div>
+      </div>
+      <button class="btn mb10" onclick="startFC(true)">⧉ Revisar todos os cards</button>
+      <button class="btn" onclick="go('dash')">← Voltar ao painel</button>
+    `);
+    return;
+  }
+  startFC(false);
+},
+
+};
+
+function startFC(all){
+  const pool=all?[...S.cards]:[...due()];
+  S.fc={queue:shuffle(pool),idx:0,flipped:false,ok:0,tot:0};
+  renderCard();
+}
+
+function renderCard(){
+  const {queue,idx,flipped,ok,tot}=S.fc;
+  if(idx>=queue.length){renderFCDone();return;}
+  const card=queue[idx];
+  const pct=Math.round(idx/queue.length*100);
+  const acc=tot>0?Math.round(ok/tot*100):0;
+
+  html(`
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+      <div class="pbar" style="flex:1"><div class="pfill" style="width:${pct}%"></div></div>
+      <span style="font-family:var(--mono);font-size:10px;color:var(--text2)">${idx}/${queue.length}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text2);font-family:var(--mono);margin-bottom:10px">
+      <span>${card.blockEmoji} ${card.blockTitle}</span>
+      <span>int:${card.interval}d · rep:${card.repetitions} · ef:${card.easeFactor.toFixed(1)}</span>
+    </div>
+
+    <div id="fc-wrap" onclick="flipCard()">
+      <div class="fc ${flipped?'flip':''}" id="fcard">
+        <div class="face front">
+          <div class="fc-tag">TERMO</div>
+          <div class="fc-emoji">${card.blockEmoji}</div>
+          <div class="fc-term">${card.term}</div>
+          <div class="fc-hint">toque para revelar ↩</div>
+        </div>
+        <div class="face back">
+          <div class="fc-tag">DEFINIÇÃO</div>
+          <div class="fc-def">${card.def}</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="rarea" style="margin-top:12px;${flipped?'':'opacity:0;pointer-events:none'}">
+      <div style="font-size:9px;color:var(--text2);font-family:var(--mono);margin-bottom:7px;letter-spacing:1.5px">COMO FOI?</div>
+      <div class="rgrid">
+        <button class="rb ra" onclick="rate(1)"><span class="re">✕</span>Errei</button>
+        <button class="rb rh" onclick="rate(2)"><span class="re">〜</span>Difícil</button>
+        <button class="rb rg" onclick="rate(3)"><span class="re">○</span>Bom</button>
+        <button class="rb re2" onclick="rate(4)"><span class="re">★</span>Fácil</button>
+      </div>
+      ${tot>0?`<div style="text-align:center;margin-top:8px;font-size:10px;color:var(--text2);font-family:var(--mono)">
+        sessão: ${ok}/${tot} corretos (${acc}%)
+      </div>`:''}
+    </div>
+  `);
+}
+
+function flipCard(){
+  if(S.fc.flipped)return;
+  S.fc.flipped=true;
+  const c=document.querySelector('.fc');
+  if(c)c.classList.add('flip');
+  const r=$('rarea');
+  if(r){r.style.opacity='1';r.style.pointerEvents='auto';}
+}
+
+function rate(q){
+  const card=S.fc.queue[S.fc.idx];
+  const updated=sm2(card,q);
+  const i=S.cards.findIndex(c=>c.id===card.id);
+  if(i>=0)S.cards[i]=updated;
+  if(q>=3)S.fc.ok++;
+  S.fc.tot++;S.fc.idx++;S.fc.flipped=false;
+  S.stats.totalReviewed=(S.stats.totalReviewed||0)+1;
+  markStudyDay();saveCards();saveStats();
+  renderCard();
+}
+
+function renderFCDone(){
+  const {ok,tot}=S.fc;
+  const acc=tot>0?Math.round(ok/tot*100):0;
+  html(`
+    <div class="sumbox">
+      <div class="sumbig">${acc}%</div>
+      <div class="sumsub">acerto nesta sessão</div>
+      <div style="margin-top:10px;font-size:12px;color:var(--text2)">${ok} corretos de ${tot} cards</div>
+    </div>
+    <div class="sgrid mb14">
+      <div class="sbox"><div class="sval" style="font-size:22px">${ok}</div><div class="slbl">Corretos</div></div>
+      <div class="sbox"><div class="sval" style="font-size:22px">${tot-ok}</div><div class="slbl">Para refazer</div></div>
+    </div>
+    <button class="btn pri mb10" onclick="go('dash')">▸ Voltar ao painel</button>
+    <button class="btn" onclick="startFC(true)">↺ Revisar todos</button>
+  `);
+}
+
+/* ══════════════════════════════════════════════════════════
+   RENDER — QUIZ
+══════════════════════════════════════════════════════════ */
+render.quiz=function(){
+  S.quiz={q:null,opts:[],sel:null,score:0,tot:0,type:'term'};
+  const qpct=S.stats.quizTotal>0?Math.round(S.stats.quizOk/S.stats.quizTotal*100):0;
+  html(`
+    <div class="sec">▸ MODO QUIZ</div>
+    <div class="card mb14" style="text-align:center">
+      <div style="font-size:30px;margin-bottom:7px">◈</div>
+      <div style="color:var(--textbright);font-size:14px;margin-bottom:3px">Teste seus conhecimentos</div>
+      <div style="color:var(--text2);font-size:11px">Múltipla escolha · feedback imediato</div>
+    </div>
+    <div class="card mb10">
+      <div class="sec">TIPO DE QUESTÃO</div>
+      <button class="btn mb6" onclick="startQuiz('term')" style="text-align:left">
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:700">Termo → Definição</div>
+          <div style="font-size:10px;color:var(--text2)">Veja o termo, escolha a definição correta</div>
+        </div>
+      </button>
+      <button class="btn" onclick="startQuiz('def')" style="text-align:left">
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:700">Definição → Termo</div>
+          <div style="font-size:10px;color:var(--text2)">Leia a definição, identifique o termo correto</div>
+        </div>
+      </button>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="font-size:11px;color:var(--text2)">
+        Acerto histórico: <span style="color:var(--amber);font-family:var(--mono)">${S.stats.quizTotal>0?qpct+'%':'—'}</span>
+        <span style="color:var(--text2)">(${S.stats.quizTotal||0} questões)</span>
+      </div>
+    </div>
+  `);
+};
+
+function startQuiz(type){
+  S.quiz.type=type;S.quiz.score=0;S.quiz.tot=0;
+  nextQ();
+}
+
+function nextQ(){
+  const all=S.cards;
+  const correct=all[Math.floor(Math.random()*all.length)];
+  const others=shuffle(all.filter(c=>c.id!==correct.id)).slice(0,3);
+  S.quiz.q=correct;S.quiz.opts=shuffle([correct,...others]);S.quiz.sel=null;
+  renderQ();
+}
+
+function renderQ(){
+  const {q,opts,sel,score,tot,type}=S.quiz;
+  const pct=tot>0?Math.round(score/tot*100):0;
+  const qtext=type==='term'?q.term:q.def;
+  const qlbl=type==='term'?'QUAL É A DEFINIÇÃO?':'QUAL É O TERMO?';
+
+  const optHtml=opts.map(opt=>{
+    const isCor=opt.id===q.id;
+    const isSel=sel!==null&&opt.id===sel;
+    let cls='qopt';
+    if(sel!==null&&isCor)cls+=' ok';
+    else if(isSel&&!isCor)cls+=' no';
+    const optText=type==='term'?opt.def:opt.term;
+    return`<button class="${cls}" ${sel!==null?'disabled':''} onclick="pickOpt('${opt.id}')">${optText}</button>`;
+  }).join('');
+
+  html(`
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <div class="pbar" style="flex:1"><div class="pfill" style="width:${pct}%"></div></div>
+      <span style="font-family:var(--mono);font-size:10px;color:var(--text2)">${score}/${tot}</span>
+    </div>
+    <div class="qbox">
+      <div class="qlbl">${qlbl}</div>
+      <div class="qtxt">${qtext}</div>
+      <div class="qbk">${q.blockEmoji} ${q.blockTitle}</div>
+    </div>
+    ${optHtml}
+    ${sel!==null?`<button class="btn pri" onclick="nextQ()" style="margin-top:4px">Próxima →</button>`:''}
+    <div style="text-align:center;margin-top:14px">
+      <button onclick="render.quiz()" style="background:none;border:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:var(--ui)">
+        Encerrar sessão
+      </button>
+    </div>
+  `);
+}
+
+function pickOpt(id){
+  if(S.quiz.sel!==null)return;
+  S.quiz.sel=id;S.quiz.tot++;
+  const ok=id===S.quiz.q.id;
+  if(ok){S.quiz.score++;S.stats.quizOk=(S.stats.quizOk||0)+1;}
+  S.stats.quizTotal=(S.stats.quizTotal||0)+1;
+  saveStats();
+  renderQ();
+  toast(ok?'✓ Correto!':'✕ Incorreto');
+}
+
+/* ══════════════════════════════════════════════════════════
+   RENDER — REFERENCE
+══════════════════════════════════════════════════════════ */
+render.ref=function(){
+  html(`
+    <input class="srch" type="text" placeholder="🔍 Buscar termo ou definição..."
+      value="${S.ref.search||''}" oninput="searchRef(this.value)" id="rsearch">
+    <div id="rcontent"></div>
+  `);
+  renderRefContent();
+};
+
+function searchRef(v){S.ref.search=v;renderRefContent();}
+
+function renderRefContent(){
+  const srch=(S.ref.search||'').toLowerCase().trim();
+  const rc=$('rcontent');if(!rc)return;
+  let out='';
+  BD.forEach(b=>{
+    const filtered=b.cards.filter(c=>!srch||c.t.toLowerCase().includes(srch)||c.d.toLowerCase().includes(srch));
+    if(!filtered.length)return;
+    const open=S.ref.expanded===b.id||srch.length>0;
+    out+=`<div class="acc ${open?'open':''}" id="acc-${b.id}">
+      <div class="acc-hdr" onclick="toggleAcc('${b.id}')">
+        <span class="acc-em">${b.emoji}</span>
+        <span class="acc-title">${b.title}</span>
+        <span class="acc-cnt">${filtered.length}</span>
+        <span class="acc-chev">▾</span>
+      </div>
+      <div class="acc-body">
+        ${filtered.map(c=>`<div class="trow">
+          <div class="tname">${srch?hl(c.t,srch):c.t}</div>
+          <div class="tdef">${srch?hl(c.d,srch):c.d}</div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  });
+  rc.innerHTML=out||'<div class="empty"><div class="ei">🔍</div><div class="et">Sem resultados</div></div>';
+}
+
+function hl(text,srch){
+  return text.replace(new RegExp(`(${srch.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi'),
+    '<mark>$1</mark>');
+}
+
+function toggleAcc(id){
+  S.ref.expanded=S.ref.expanded===id?null:id;
+  const el=document.getElementById(`acc-${id}`);
+  if(el)el.classList.toggle('open');
+}
+
+/* ══════════════════════════════════════════════════════════
+   RENDER — TEACH
+══════════════════════════════════════════════════════════ */
+render.teach=function(){
+  const card=S.cards[Math.floor(Math.random()*S.cards.length)];
+  S.teach={card,text:'',revealed:false,fb:null,loading:false};
+  renderTeach();
+};
+
+function renderTeach(){
+  const{card,text,revealed,fb,loading}=S.teach;
+  if(!card)return;
+  html(`
+    <div class="sec">▸ MODO ENSINAR</div>
+    <div class="teach-card">
+      <div class="teach-blk">${card.blockEmoji} ${card.blockTitle}</div>
+      <div class="teach-term">${card.term}</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:5px">Explique este conceito com suas próprias palavras</div>
+    </div>
+
+    <textarea class="teach-ta" id="teach-in" placeholder="Escreva aqui sua explicação de '${card.term}'...">${text}</textarea>
+
+    ${!revealed?`
+      <button class="btn pri mb6" onclick="submitTeach()">
+        ${loading?'<div class="spinner" style="width:15px;height:15px;border-width:2px;margin:0 8px 0 0"></div>Analisando...':'▶ Verificar minha resposta'}
+      </button>
+      <button class="btn mb14" onclick="revealTeach()">👁 Ver definição sem verificar</button>
+    `:''}
+
+    ${revealed&&!fb?`
+      <div class="teach-res ref">
+        <div class="res-lbl" style="color:var(--amber)">▸ DEFINIÇÃO DE REFERÊNCIA</div>
+        ${card.def}
+      </div>
+    `:''}
+
+    ${fb?`
+      <div class="teach-res ${S.cfg.apiKey?'ai':'ref'}">
+        <div class="res-lbl" style="color:${S.cfg.apiKey?'var(--blue)':'var(--amber)'}">
+          ${S.cfg.apiKey?'▸ FEEDBACK IA':'▸ DEFINIÇÃO DE REFERÊNCIA'}
+        </div>
+        ${fb}
+      </div>
+    `:''}
+
+    ${revealed?`<button class="btn pri mb6" onclick="render.teach()">→ Próximo conceito</button>`:''}
+
+    <div style="text-align:center;margin-top:10px;font-size:10px;color:var(--text2)">
+      ${S.cfg.apiKey?'🤖 Feedback de IA ativo':'Configure chave API em ⚙ para feedback de IA'}
+    </div>
+  `);
+}
+
+function revealTeach(){S.teach.revealed=true;renderTeach();}
+
+async function submitTeach(){
+  const inp=$('teach-in');
+  const txt=inp?inp.value.trim():'';
+  if(txt.length<8){toast('Escreva pelo menos 8 caracteres!');return;}
+  S.teach.text=txt;S.teach.revealed=true;
+  if(!S.cfg.apiKey){S.teach.fb=S.teach.card.def;renderTeach();return;}
+  S.teach.loading=true;renderTeach();
+  try{
+    const{card}=S.teach;
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'x-api-key':S.cfg.apiKey,
+        'anthropic-version':'2023-06-01',
+      },
+      body:JSON.stringify({
+        model:'claude-haiku-4-5-20251001',
+        max_tokens:300,
+        messages:[{role:'user',content:
+          `Você é professor de automação industrial. Conceito: "${card.term}"\n`+
+          `Definição correta: "${card.def}"\n`+
+          `Explicação do aluno: "${txt}"\n\n`+
+          `Dê feedback construtivo e encorajador em português brasileiro. `+
+          `Aponte o que acertou e o que pode melhorar. Máximo 80 palavras. Seja direto.`
+        }]
+      })
+    });
+    const data=await r.json();
+    S.teach.fb=data.content?.[0]?.text||card.def;
+  }catch(e){
+    S.teach.fb=S.teach.card.def;
+    toast('IA indisponível — exibindo definição de referência');
+  }
+  S.teach.loading=false;renderTeach();
+}
+
+/* ══════════════════════════════════════════════════════════
+   RENDER — SETTINGS
+══════════════════════════════════════════════════════════ */
+render.cfg=function(){
+  $('hsub').textContent='CONFIGURAÇÕES';
+  html(`
+    <div class="sec">▸ INTEGRAÇÃO N8N → GOOGLE SHEETS</div>
+    <div class="card mb10">
+      <label class="slabel">URL do Webhook N8N</label>
+      <input class="sinput" id="cn8n" type="url" placeholder="https://seu-n8n.app/webhook/..." value="${S.cfg.n8nUrl}">
+      <div style="font-size:10px;color:var(--text2);margin-bottom:10px;line-height:1.5">
+        No N8N: Webhook → Google Sheets (append row). Cole a URL do webhook POST aqui.
+      </div>
+      <button class="btn sec mb6" onclick="testSync()">⟳ Testar sync agora</button>
+    </div>
+
+    <div class="sec">▸ MODO ENSINAR COM IA (OPCIONAL)</div>
+    <div class="card mb10">
+      <label class="slabel">Chave API Anthropic</label>
+      <input class="sinput" id="capi" type="password" placeholder="sk-ant-..." value="${S.cfg.apiKey}">
+      <div style="font-size:10px;color:var(--text2);line-height:1.5">
+        Ativa análise automática das suas explicações. Sem chave, exibe definição de referência.
+        ⚠ Use em arquivo local — não hospede com chave exposta.
+      </div>
+    </div>
+
+    <div class="sec">▸ DADOS</div>
+    <div class="card mb14">
+      <div style="font-size:11px;color:var(--text2);margin-bottom:12px;line-height:1.6">
+        ${S.cards.length} cards · ${S.stats.totalReviewed||0} revisões · ${S.stats.quizTotal||0} questões de quiz
+      </div>
+      <button class="btn sec mb6" onclick="exportData()">↓ Exportar JSON completo</button>
+      <button class="btn dan" onclick="confirmReset()">⚠ Resetar todo progresso</button>
+    </div>
+
+    <button class="btn pri" onclick="saveCfgUI()">✓ Salvar configurações</button>
+  `);
+};
+
+function saveCfgUI(){
+  S.cfg.n8nUrl=($('cn8n')||{}).value||'';
+  S.cfg.apiKey=($('capi')||{}).value||'';
+  saveCfg();toast('✓ Configurações salvas');
+}
+
+async function testSync(){
+  saveCfgUI();
+  if(!S.cfg.n8nUrl){toast('Configure a URL do webhook N8N primeiro');return;}
+  toast('⟳ Enviando...');
+  await syncN8n();
+}
+
+async function syncN8n(){
+  if(!S.cfg.n8nUrl)return;
+  S.syncStatus='spin';
+  try{
+    await fetch(S.cfg.n8nUrl,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        timestamp:new Date().toISOString(),
+        totalCards:S.cards.length,
+        mastered:mastered().length,
+        due:due().length,
+        streak:streak(),
+        stats:S.stats,
+        cards:S.cards.map(c=>({
+          id:c.id,block:c.blockTitle,term:c.term,
+          interval:c.interval,repetitions:c.repetitions,
+          easeFactor:+c.easeFactor.toFixed(2),
+          nextReview:new Date(c.nextReview).toISOString(),
+          totalReviews:c.totalReviews||0,
+          correctReviews:c.correctReviews||0,
+          accuracy:c.totalReviews?Math.round(c.correctReviews/c.totalReviews*100):0,
+        }))
+      }),
+      mode:'no-cors',
+    });
+    S.syncStatus='ok';toast('✓ Dados enviados ao N8N');
+  }catch(e){
+    S.syncStatus='err';toast('✕ Erro no sync — verifique a URL');
+  }
+}
+
+function exportData(){
+  const blob=new Blob([JSON.stringify({
+    exported:new Date().toISOString(),
+    stats:S.stats,cards:S.cards
+  },null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`clp-estudo-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();toast('✓ Arquivo exportado');
+}
+
+function confirmReset(){
+  if(confirm('⚠ Resetar TODO o progresso? Os cards voltam ao início. Não é possível desfazer.')){
+    initCards();
+    S.stats={totalReviewed:0,studyDays:[],quizOk:0,quizTotal:0};
+    saveStats();toast('✓ Progresso resetado');go('dash');
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════════════════ */
+loadS();
+go('dash');
+</script>
+</body>
+</html>
