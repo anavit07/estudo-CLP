@@ -7,160 +7,80 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --bg:#060a0e;
-  --s1:#0b1520;
-  --s2:#101e2e;
-  --s3:#172640;
-  --s4:#1e3050;
-  --border:#1e3050;
-  --border2:#2a4060;
-  --text:#b0c4d8;
-  --text2:#6a8499;
-  --textbright:#ddeeff;
-  --amber:#f0a030;
-  --amberdim:rgba(240,160,48,.13);
-  --green:#2ec890;
-  --greendim:rgba(46,200,144,.13);
-  --red:#e05050;
-  --reddim:rgba(224,80,80,.13);
-  --blue:#4090d0;
-  --bluedim:rgba(64,144,208,.13);
-  --orange:#e87828;
-  --r:6px;
-  --nav:60px;
-  --hdr:50px;
-  --mono:'Courier New','Lucida Console',monospace;
-  --ui:'Trebuchet MS','Verdana',sans-serif;
+  --bg:#060a0e;--s1:#0b1520;--s2:#101e2e;--s3:#172640;--s4:#1e3050;
+  --border:#1e3050;--border2:#2a4060;--text:#b0c4d8;--text2:#6a8499;
+  --textbright:#ddeeff;--amber:#f0a030;--amberdim:rgba(240,160,48,.13);
+  --green:#2ec890;--greendim:rgba(46,200,144,.13);--red:#e05050;
+  --reddim:rgba(224,80,80,.13);--blue:#4090d0;--bluedim:rgba(64,144,208,.13);
+  --orange:#e87828;--r:6px;--nav:60px;--hdr:50px;
+  --mono:'Courier New','Lucida Console',monospace;--ui:'Trebuchet MS','Verdana',sans-serif;
 }
 html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--ui);font-size:15px;overscroll-behavior:none}
-body::before{
-  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
   background-image:linear-gradient(rgba(30,48,80,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(30,48,80,.25) 1px,transparent 1px);
-  background-size:28px 28px;
-}
-
-/* ── HEADER ─────────────────────────── */
-#hdr{
-  position:fixed;top:0;left:0;right:0;height:var(--hdr);
-  background:var(--s1);border-bottom:1px solid var(--border);
-  display:flex;align-items:center;padding:0 14px;z-index:100;gap:10px;
-}
+  background-size:28px 28px;}
+#hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);background:var(--s1);
+  border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 14px;z-index:100;gap:10px;}
 .logo{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--amber);letter-spacing:3px}
 .logo span{color:var(--text2);font-weight:400}
 .logo-sub{font-size:10px;color:var(--text2);font-family:var(--mono);letter-spacing:1px;margin-left:auto}
-
-/* ── MAIN ───────────────────────────── */
-#main{
-  position:fixed;top:var(--hdr);left:0;right:0;bottom:var(--nav);
-  overflow-y:auto;overflow-x:hidden;z-index:1;padding:14px;
-  -webkit-overflow-scrolling:touch;
-}
-
-/* ── NAV ────────────────────────────── */
-#nav{
-  position:fixed;bottom:0;left:0;right:0;height:var(--nav);
-  background:var(--s1);border-top:1px solid var(--border);
-  display:flex;z-index:100;
-}
-.nb{
-  flex:1;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:2px;background:none;border:none;
-  color:var(--text2);cursor:pointer;font-size:9px;font-family:var(--ui);
-  letter-spacing:.4px;transition:color .2s;padding:4px 2px;
-}
+#main{position:fixed;top:var(--hdr);left:0;right:0;bottom:var(--nav);overflow-y:auto;overflow-x:hidden;z-index:1;padding:14px;-webkit-overflow-scrolling:touch;}
+#nav{position:fixed;bottom:0;left:0;right:0;height:var(--nav);background:var(--s1);border-top:1px solid var(--border);display:flex;z-index:100;}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:none;
+  color:var(--text2);cursor:pointer;font-size:9px;font-family:var(--ui);letter-spacing:.4px;transition:color .2s;padding:4px 2px;}
 .nb .ni{font-size:19px;line-height:1}
 .nb.on{color:var(--amber)}
-
-/* ── COMMON COMPONENTS ──────────────── */
 .card{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px}
 .sec{font-family:var(--mono);font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
-.btn{
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  width:100%;padding:11px 14px;border-radius:var(--r);border:1px solid var(--border);
-  background:var(--s3);color:var(--text);font-family:var(--ui);font-size:14px;
-  cursor:pointer;transition:all .15s;font-weight:500;
-}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px 14px;border-radius:var(--r);
+  border:1px solid var(--border);background:var(--s3);color:var(--text);font-family:var(--ui);font-size:14px;cursor:pointer;transition:all .15s;font-weight:500;}
 .btn:active{transform:scale(.97)}
 .btn.pri{background:var(--amber);color:#000;border-color:var(--amber);font-weight:700;letter-spacing:.4px}
 .btn.sec{background:var(--bluedim);color:var(--blue);border-color:var(--blue)}
 .btn.dan{background:var(--reddim);color:var(--red);border-color:var(--red)}
 .btn.suc{background:var(--greendim);color:var(--green);border-color:var(--green)}
-.mb6{margin-bottom:6px}
-.mb10{margin-bottom:10px}
-.mb14{margin-bottom:14px}
-.mb20{margin-bottom:20px}
+.mb6{margin-bottom:6px}.mb10{margin-bottom:10px}.mb14{margin-bottom:14px}.mb20{margin-bottom:20px}
 .row{display:flex;gap:8px}
-
-/* Progress */
 .pbar{height:4px;background:var(--s4);border-radius:2px;overflow:hidden}
 .pfill{height:100%;background:var(--amber);border-radius:2px;transition:width .4s ease}
-.pfill.g{background:var(--green)}
-.pfill.b{background:var(--blue)}
-
-/* Stats */
+.pfill.g{background:var(--green)}.pfill.b{background:var(--blue)}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
 .sbox{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:12px;text-align:center}
 .sval{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--amber);line-height:1;margin-bottom:3px}
 .slbl{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.8px}
-
-/* ── FLASHCARD ───────────────────────── */
 #fc-wrap{perspective:900px;height:230px;cursor:pointer;margin-bottom:14px;user-select:none}
-.fc{
-  width:100%;height:100%;position:relative;
-  transform-style:preserve-3d;transition:transform .48s cubic-bezier(.4,0,.2,1);
-}
+.fc{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .48s cubic-bezier(.4,0,.2,1);}
 .fc.flip{transform:rotateY(180deg)}
-.face{
-  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   background:var(--s2);border:1px solid var(--border);border-radius:10px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:20px;text-align:center;
-}
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;}
 .face.back{transform:rotateY(180deg);border-color:var(--amber);background:var(--s3)}
 .fc-tag{position:absolute;top:10px;left:12px;font-size:9px;color:var(--text2);font-family:var(--mono);letter-spacing:1px}
 .fc-hint{position:absolute;bottom:10px;right:12px;font-size:9px;color:var(--text2);font-family:var(--mono)}
 .fc-emoji{font-size:26px;margin-bottom:10px}
 .fc-term{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--textbright);line-height:1.2}
 .fc-def{font-size:13px;line-height:1.65;color:var(--textbright)}
-
-/* Ratings */
 .rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
-.rb{
-  padding:9px 4px;border-radius:var(--r);border:1px solid var(--border);
-  background:var(--s2);color:var(--text);font-family:var(--ui);
-  font-size:10px;cursor:pointer;text-align:center;transition:all .15s;
-}
+.rb{padding:9px 4px;border-radius:var(--r);border:1px solid var(--border);background:var(--s2);
+  color:var(--text);font-family:var(--ui);font-size:10px;cursor:pointer;text-align:center;transition:all .15s;}
 .rb:active{transform:scale(.94)}
 .rb .re{font-size:17px;display:block;margin-bottom:2px}
 .rb.ra{border-color:var(--red);background:var(--reddim);color:var(--red)}
 .rb.rh{border-color:#c07828;background:rgba(192,120,40,.12);color:#c07828}
 .rb.rg{border-color:var(--blue);background:var(--bluedim);color:var(--blue)}
 .rb.re2{border-color:var(--green);background:var(--greendim);color:var(--green)}
-
-/* ── QUIZ ────────────────────────────── */
-.qbox{
-  background:var(--s2);border:1px solid var(--amber);border-radius:10px;
-  padding:18px;margin-bottom:14px;min-height:90px;
-}
+.qbox{background:var(--s2);border:1px solid var(--amber);border-radius:10px;padding:18px;margin-bottom:14px;min-height:90px;}
 .qlbl{font-size:9px;color:var(--amber);font-family:var(--mono);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px}
 .qtxt{font-size:15px;color:var(--textbright);line-height:1.5;font-weight:500}
 .qbk{font-size:9px;color:var(--text2);font-family:var(--mono);margin-top:6px}
-.qopt{
-  width:100%;padding:11px 13px;background:var(--s2);border:1px solid var(--border);
-  border-radius:var(--r);color:var(--text);font-family:var(--ui);font-size:13px;
-  text-align:left;cursor:pointer;line-height:1.45;transition:all .15s;margin-bottom:7px;
-}
+.qopt{width:100%;padding:11px 13px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);
+  color:var(--text);font-family:var(--ui);font-size:13px;text-align:left;cursor:pointer;line-height:1.45;transition:all .15s;margin-bottom:7px;}
 .qopt:active:not([disabled]){transform:scale(.98)}
 .qopt.ok{border-color:var(--green);background:var(--greendim);color:var(--green)}
 .qopt.no{border-color:var(--red);background:var(--reddim);color:var(--red)}
 .qopt[disabled]{cursor:default}
-
-/* ── REFERENCE ───────────────────────── */
-.srch{
-  width:100%;padding:10px 12px;background:var(--s2);border:1px solid var(--border);
-  border-radius:var(--r);color:var(--textbright);font-family:var(--ui);font-size:14px;
-  margin-bottom:10px;outline:none;
-}
+.srch{width:100%;padding:10px 12px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);
+  color:var(--textbright);font-family:var(--ui);font-size:14px;margin-bottom:10px;outline:none;}
 .srch:focus{border-color:var(--amber)}
 .acc{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);margin-bottom:7px;overflow:hidden}
 .acc-hdr{display:flex;align-items:center;padding:11px 13px;cursor:pointer;gap:8px}
@@ -176,77 +96,40 @@ body::before{
 .tname{font-family:var(--mono);font-size:12px;color:var(--amber);margin-bottom:3px;font-weight:700}
 .tdef{font-size:12px;color:var(--text);line-height:1.55}
 mark{background:var(--amberdim);color:var(--amber);border-radius:2px}
-
-/* ── TEACH ───────────────────────────── */
-.teach-card{
-  background:var(--s2);border:1px solid var(--border);border-radius:10px;
-  padding:18px;margin-bottom:12px;text-align:center;
-}
+.teach-card{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:12px;text-align:center;}
 .teach-term{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--amber);margin-bottom:5px}
 .teach-blk{font-size:10px;color:var(--text2);font-family:var(--mono)}
-.teach-ta{
-  width:100%;min-height:110px;padding:11px;background:var(--s1);
-  border:1px solid var(--border);border-radius:var(--r);color:var(--textbright);
-  font-family:var(--ui);font-size:14px;resize:vertical;outline:none;margin-bottom:9px;line-height:1.5;
-}
+.teach-ta{width:100%;min-height:110px;padding:11px;background:var(--s1);border:1px solid var(--border);
+  border-radius:var(--r);color:var(--textbright);font-family:var(--ui);font-size:14px;resize:vertical;outline:none;margin-bottom:9px;line-height:1.5;}
 .teach-ta:focus{border-color:var(--amber)}
-.teach-res{
-  background:var(--s3);border:1px solid var(--border);border-radius:var(--r);
-  padding:13px;margin-bottom:10px;line-height:1.65;font-size:13px;
-}
+.teach-res{background:var(--s3);border:1px solid var(--border);border-radius:var(--r);padding:13px;margin-bottom:10px;line-height:1.65;font-size:13px;}
 .teach-res.ai{border-color:var(--blue);background:var(--bluedim);color:var(--textbright)}
 .teach-res.ref{border-color:var(--amber)}
 .res-lbl{font-size:9px;font-family:var(--mono);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px}
-
-/* ── SETTINGS ────────────────────────── */
 .slabel{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:1px;font-family:var(--mono);margin-bottom:4px;display:block}
-.sinput{
-  width:100%;padding:10px 11px;background:var(--s1);border:1px solid var(--border);
-  border-radius:var(--r);color:var(--textbright);font-family:var(--mono);font-size:12px;
-  margin-bottom:12px;outline:none;
-}
+.sinput{width:100%;padding:10px 11px;background:var(--s1);border:1px solid var(--border);border-radius:var(--r);
+  color:var(--textbright);font-family:var(--mono);font-size:12px;margin-bottom:12px;outline:none;}
 .sinput:focus{border-color:var(--amber)}
-
-/* ── SUMMARY ─────────────────────────── */
-.sumbox{
-  background:var(--s2);border:1px solid var(--green);border-radius:10px;
-  padding:22px;text-align:center;margin-bottom:14px;
-}
+.sumbox{background:var(--s2);border:1px solid var(--green);border-radius:10px;padding:22px;text-align:center;margin-bottom:14px;}
 .sumbig{font-family:var(--mono);font-size:52px;color:var(--amber);font-weight:700;line-height:1}
 .sumsub{font-size:10px;color:var(--text2);margin-top:4px;letter-spacing:1.5px;text-transform:uppercase}
-
-/* ── BLOCK PROGRESS ──────────────────── */
 .bprow{display:flex;align-items:center;gap:7px;margin-bottom:5px;font-size:11px}
 .bplbl{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
 .bppct{font-family:var(--mono);font-size:10px;color:var(--text2);min-width:28px;text-align:right}
-
-/* ── TOAST ───────────────────────────── */
-#toast{
-  position:fixed;bottom:calc(var(--nav) + 10px);left:50%;
-  transform:translateX(-50%) translateY(16px);
-  background:var(--s3);border:1px solid var(--border2);border-radius:20px;
-  padding:7px 16px;font-size:12px;color:var(--textbright);
-  opacity:0;transition:all .28s;z-index:300;white-space:nowrap;pointer-events:none;
-}
+#toast{position:fixed;bottom:calc(var(--nav) + 10px);left:50%;transform:translateX(-50%) translateY(16px);
+  background:var(--s3);border:1px solid var(--border2);border-radius:20px;padding:7px 16px;
+  font-size:12px;color:var(--textbright);opacity:0;transition:all .28s;z-index:300;white-space:nowrap;pointer-events:none;}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* ── MISC ────────────────────────────── */
 .empty{text-align:center;padding:36px 16px}
 .empty .ei{font-size:38px;margin-bottom:10px}
 .empty .et{font-size:15px;color:var(--textbright);margin-bottom:5px}
 .empty .es{font-size:12px;color:var(--text2);line-height:1.5}
-.chip{
-  display:inline-block;padding:2px 7px;border-radius:10px;font-size:9px;
-  font-family:var(--mono);font-weight:700;vertical-align:middle;margin-left:3px;
-}
-.chip.a{background:var(--amberdim);color:var(--amber)}
-.chip.g{background:var(--greendim);color:var(--green)}
-.chip.r{background:var(--reddim);color:var(--red)}
 .sdot{width:6px;height:6px;border-radius:50%;background:var(--text2);display:inline-block;margin-right:5px}
-.sdot.ok{background:var(--green)}
-.sdot.err{background:var(--red)}
-.sdot.spin{background:var(--amber);animation:pulse 1s infinite}
+.sdot.ok{background:var(--green)}.sdot.err{background:var(--red)}.sdot.spin{background:var(--amber);animation:pulse 1s infinite}
 .spinner{width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--amber);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto}
+/* NEW: badge for new blocks */
+.badge-new{display:inline-block;padding:2px 6px;border-radius:8px;font-size:8px;font-family:var(--mono);font-weight:700;
+  background:rgba(46,200,144,.2);color:var(--green);border:1px solid var(--green);letter-spacing:.5px;margin-left:5px;vertical-align:middle;}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 ::-webkit-scrollbar{width:3px}
@@ -275,9 +158,10 @@ mark{background:var(--amberdim);color:var(--amber);border-radius:2px}
 
 <script>
 /* ══════════════════════════════════════════════════════════
-   DATA — 13 blocos, ~80 cards
+   DATA — Blocos originais + 3 NOVOS blocos do exercício
 ══════════════════════════════════════════════════════════ */
 const BD=[
+/* ─── BLOCOS ORIGINAIS ─── */
 {id:'clp',emoji:'🔌',title:'CLP — Básico',cards:[
   {t:'CLP',d:'Controlador Lógico Programável — computador industrial que executa lógica de controle em tempo real, substituindo relés e contatores em automação industrial.'},
   {t:'CPU do CLP',d:'Unidade Central de Processamento — executa o programa, processa entradas/saídas e gerencia a comunicação do controlador.'},
@@ -296,8 +180,8 @@ const BD=[
   {t:'Sensor NPN',d:'Saída "sink": drena corrente para 0V quando ativo. Conecta ao negativo. Comum em equipamentos asiáticos e sensores japoneses.'},
   {t:'Atuadores',d:'Dispositivos acionados pelo CLP: relé eletromecânico, válvula solenóide, motor CC, cilindro pneumático, inversor de frequência, servo drive.'},
   {t:'Isolação galvânica',d:'Separação elétrica entre CLP e campo via optoacopladores. Protege contra surtos, ruído EMI e diferenças de potencial entre massas.'},
-  {t:'Conversão A/D (analógico→digital)',d:'Módulo converte sinal contínuo em valor numérico processável. Ex: 4–20mA → 0–27648 (S7-1200). Resolução típica: 12–16 bits.'},
-  {t:'Conversão D/A (digital→analógico)',d:'Módulo converte valor numérico do programa em sinal contínuo para controle: setpoint de inversor, controle de válvula proporcional.'},
+  {t:'Conversão A/D',d:'Módulo converte sinal contínuo em valor numérico processável. Ex: 4–20mA → 0–27648 (S7-1200). Resolução típica: 12–16 bits.'},
+  {t:'Conversão D/A',d:'Módulo converte valor numérico do programa em sinal contínuo para controle: setpoint de inversor, controle de válvula proporcional.'},
 ]},
 {id:'ladder',emoji:'📊',title:'Lógica Ladder (LD)',cards:[
   {t:'Contato NA (Normalmente Aberto)',d:'Passa corrente lógica somente quando variável = 1. Símbolo: ─┤ ├─. Equivale a contato aberto de relé que fecha com bobina energizada.'},
@@ -379,23 +263,89 @@ const BD=[
   {t:'Sequência de máquina (ciclo)',d:'Etapas: aguardar peça → avançar cilindro → apertar → perfurar → temporizador → recuar → ejetar → aguardar próxima. Grafcet ideal.'},
   {t:'Alarmes e falhas',d:'Set bit de falha → acionar sirene → intertrava processo → acende sinalizador → registra evento com timestamp → aguarda reset operador.'},
 ]},
+
+/* ════════════════════════════════════════════════════════
+   NOVO BLOCO 1 — MANIPULADOR XYZ (Classificador de Peças)
+   Fonte: PDF Classificador_de_Peças + caderno
+════════════════════════════════════════════════════════ */
+{id:'xyz',emoji:'🦾',title:'Manipulador XYZ — Sequência',isNew:true,cards:[
+  {t:'Sequência de funcionamento (resumo)',d:'Botão Início → Vácuo ON + Z desce → Z sobe → X avança → Y avança + Z desce → Vácuo OFF (solta peça) → Z sobe → Y recua → X recua → aguarda próximo ciclo.'},
+  {t:'Etapa 1 — Prender peça',d:'Ao pressionar Início (DI18/%MW1:X2): Vácuo (V1) aciona e eixo Z desce prendendo a peça. Condição de conclusão: Sensor Z avançado (%MW0:X6) ativo.'},
+  {t:'Etapa 2 — Subir com peça',d:'Z sobe após prender a peça. Condição: Sensor Z recuado (%MW0:X5) ativo. Somente então o eixo X pode avançar — segurança contra colisão.'},
+  {t:'Etapa 3 — Deslocar para destino',d:'X avança (C1/%MW2:X0). Condição: Sensor X avançado (%MW0:X2) ativo. Depois Y avança (C2/%MW2:X1). Condição: Sensor Y avançado (%MW0:X4).'},
+  {t:'Etapa 4 — Soltar peça no destino',d:'Z desce novamente. Quando Z avançado (%MW0:X6): Vácuo OFF (V1=0) soltando a peça. Depois Z sobe novamente.'},
+  {t:'Etapa 5 — Retorno à posição inicial',d:'Y recua (C2=0). Condição: Sensor Y recuado (%MW0:X3). Depois X recua (C1=0). Condição: Sensor X recuado (%MW0:X1). Sistema pronto para novo ciclo.'},
+  {t:'Eixo X — sentido de movimento',d:'C1 (%MW2:X0) = avança eixo X. Sensor X recuado = %MW0:X1 (S1). Sensor X avançado = %MW0:X2 (S2). X avança para LADO ESQUERDO (destino da peça).'},
+  {t:'Eixo Y — sentido de movimento',d:'C2 (%MW2:X1) = avança eixo Y. Sensor Y recuado = %MW0:X3 (S3). Sensor Y avançado = %MW0:X4 (S4). Y avança para posicionar sobre destino.'},
+  {t:'Eixo Z — sentido de movimento',d:'C3 (%MW2:X2) = avança (desce) eixo Z. Sensor Z recuado = %MW0:X5 (S5). Sensor Z avançado = %MW0:X6 (S6). Z desce para pegar e soltar peça.'},
+  {t:'Ventosa / Vácuo (V1)',d:'V1 = %MW2:X3 (DO3). Quando V1=1: ventosa aciona e segura a peça por sucção. Quando V1=0: peça solta. NUNCA desligar V1 com Z avançado e peça no ar.'},
+  {t:'Botão Início — DI18',d:'Símbolo: INICIO. Endereço EcoStruxure: %MW1:X2. Inicia o ciclo do manipulador. Só deve funcionar se eixos X, Y, Z estiverem recuados (posição inicial).'},
+  {t:'Melhoria 1 — Posição inicial',d:'O ciclo só inicia via botão Início (DI18) SE os eixos X, Y e Z estiverem recuados. Utilizar sensores de eixo recuado (%MW0:X1, %MW0:X3, %MW0:X5) como condição em série.'},
+  {t:'Melhoria 2 — Existência de peça',d:'O ciclo só inicia se houver peça no slot de entrada. Sensor capacitivo DI0 (%MW0:X0). Incluir contato NA de %MW0:X0 em série com o botão Início.'},
+  {t:'Melhoria 3 — Parada de emergência',d:'DI20 (%MW1:X4): para o ciclo a qualquer momento. IMPORTANTE: se o manipulador estiver transportando peça, o Vácuo NÃO deve ser desligado — evitar queda acidental.'},
+  {t:'Melhoria 4 — Reset / Retorno',d:'DI19 (%MW1:X3): botão Reset. Após emergência, acionar Reset para reposicionar o manipulador ao ponto de partida. Peça deve ser solta SOMENTE no local de partida.'},
+]},
+
+/* ════════════════════════════════════════════════════════
+   NOVO BLOCO 2 — MÉTODO CASCATA ELÉTRICA
+   Fonte: PDF Cascata + caderno
+════════════════════════════════════════════════════════ */
+{id:'cascata',emoji:'⚡',title:'Cascata Elétrica — Método',isNew:true,cards:[
+  {t:'O que é Cascata Elétrica?',d:'Método estruturado de programação para controle de movimentos sequenciais e repetitivos em sistemas automáticos. Divide a sequência em grupos de movimentos e usa memórias (%M) para controlar cada grupo.'},
+  {t:'Passo 1 — Definir sequência',d:'Listar todos os movimentos na ordem em que ocorrem. Identificar o atuador de cada movimento e seu sentido. Ex: A+, A-, B+, C+, C-, B-.'},
+  {t:'Passo 2 — Dividir em grupos',d:'Agrupar os movimentos de forma que cada grupo contenha SOMENTE UMA LETRA (um atuador diferente por grupo). Ex: A+|A-|B+|C+|C-|B- → 6 grupos (I a VI).'},
+  {t:'Regra dos grupos',d:'Cada grupo deve conter somente UMA LETRA de atuador. Isso evita conflito de condições nas transições. Se dois movimentos do mesmo atuador ficarem juntos, separá-los em grupos diferentes.'},
+  {t:'Passo 3 — Memórias de grupo (%M)',d:'Atribuir uma memória (%M0, %M1, %M2...) para cada grupo de movimento. A memória ativa indica qual grupo está em execução. Ex: Grupo I = %M1, Grupo II = %M2... Grupo VIII = %M8.'},
+  {t:'Passo 4 — Acionamento das memórias',d:'Grupo 1: acionado pela lógica de início (botão Início + condição inicial). Demais grupos: acionados pela lógica E do grupo atual com a condição que indica fim do último movimento desse grupo.'},
+  {t:'Auto-retenção das memórias',d:'Cada memória de grupo precisa de auto-retenção (selagem) para se manter ativa após o pulso de acionamento. Ex: %M1 em paralelo com a condição de início no rung de %M1.'},
+  {t:'Passo 5 — Desacionamento das memórias',d:'Regras de corte: (1) Grupo 1: cortado por TODOS os demais grupos. (2) Grupos intermediários: cortados pelo grupo posterior. (3) Último grupo: cortado pela condição de fim do último movimento.'},
+  {t:'Corte do Grupo 1 — regra',d:'A auto-retenção do 1º grupo deve ser cortada (contato NF) por TODOS os demais grupos (%M2 NF + %M3 NF + ... + %Mn NF em série). Garante que ao avançar para qualquer grupo, o grupo 1 desativa.'},
+  {t:'Corte dos grupos intermediários',d:'Cada grupo intermediário é cortado apenas pelo grupo imediatamente posterior. Ex: %M2 é cortado por %M3 NF. %M3 é cortado por %M4 NF. Simples e linear.'},
+  {t:'Corte do último grupo',d:'O último grupo não tem próximo grupo para cortá-lo. É cortado pela condição que indica que o ÚLTIMO MOVIMENTO do grupo finalizou (sensor de fim de curso do último atuador).'},
+  {t:'Passo 6 — Acionamento dos atuadores',d:'Cada atuador é acionado pela(s) memória(s) de grupo correspondente(s). Ex: B+ é acionado enquanto %M3 ativo. C+ enquanto %M4 ativo. C- enquanto %M5 ativo. B- enquanto %M6.'},
+  {t:'Sequência do exercício XYZ',d:'No manipulador 3 eixos: V1+Z+ | Z- | X+ | Y+Z+ | V1-Z- | Z+Y-X- → 8 grupos (%M1 a %M8). Vácuo liga no grupo 1, desliga no grupo 5. Cada eixo tem seu(s) grupo(s) específico(s).'},
+  {t:'Leitura do caderno — Grupos XYZ',d:'Grupo 1=%M1 (S6,S5,S2): V1+C3. Grupo 2=%M2 (S5): -C3. Grupo 3=%M3 (S1): C1. Grupo 4=%M4 (S2): C2. Grupo 5=%M5 (S4): V1-C3. Grupo 6=%M6: -C3,-C2,-C1. Grupos 7-8: retorno por S6→S3→S1.'},
+  {t:'Vantagem do método cascata',d:'Estrutura clara, sistemática e fácil de depurar. Cada grupo tem responsabilidade definida. Transições explícitas. Funciona bem para sequências fixas e repetitivas sem ramificações.'},
+  {t:'Cascata vs Grafcet',d:'Cascata Elétrica: mais simples, implementada diretamente em Ladder com memórias. Grafcet (SFC): mais visual, melhor para sequências com divergências e paralelismos. Para o exercício XYZ, Cascata é adequada.'},
+]},
+
+/* ════════════════════════════════════════════════════════
+   NOVO BLOCO 3 — MAPEAMENTO SIMMAQ / ECOSTRUXURE
+   Fonte: PDF Mapeamento de entradas e saídas
+════════════════════════════════════════════════════════ */
+{id:'mapa',emoji:'🗺️',title:'Mapeamento SIMMAQ — I/O',isNew:true,cards:[
+  {t:'Estrutura do endereço EcoStruxure',d:'Formato: %MWn:Xb onde MW = Memory Word (palavra de memória), n = número da palavra, X = bit, b = número do bit (0–15). Ex: %MW0:X1 = Word 0, bit 1.'},
+  {t:'%MW0:X0 — Sensor Capacitivo Entrada',d:'DI0 / S0. Sensor capacitivo no slot de entrada do manipulador. Detecta presença de peça. Usado na Melhoria 2 (existência de peça antes de iniciar).'},
+  {t:'%MW0:X1 — Eixo X Recuado',d:'DI1 / S1. Sensor magnético. Eixo X do manipulador de ENTRADA está na posição recuada (posição inicial). Condição para início do ciclo (Melhoria 1).'},
+  {t:'%MW0:X2 — Eixo X Avançado',d:'DI2 / S2. Sensor magnético. Eixo X do manipulador de ENTRADA está avançado (no destino). Condição de transição: X chegou ao lado esquerdo.'},
+  {t:'%MW0:X3 — Eixo Y Recuado',d:'DI3 / S3. Sensor magnético. Eixo Y do manipulador de ENTRADA está recuado (posição inicial). Condição de início de ciclo e retorno.'},
+  {t:'%MW0:X4 — Eixo Y Avançado',d:'DI4 / S4. Sensor magnético. Eixo Y do manipulador de ENTRADA está avançado. Condição de transição: Y chegou ao destino.'},
+  {t:'%MW0:X5 — Eixo Z Recuado',d:'DI5 / S5. Sensor magnético. Eixo Z do manipulador de ENTRADA está recuado (subido). Indica que Z subiu — condição para mover X e Y.'},
+  {t:'%MW0:X6 — Eixo Z Avançado',d:'DI6 / S6. Sensor magnético. Eixo Z do manipulador de ENTRADA está avançado (descido). Indica que Z desceu — momento de ligar/desligar vácuo.'},
+  {t:'%MW1:X2 — Botão Início (DI18)',d:'Símbolo: INICIO. Endereço Modbus: 40002:2. Botão de início do ciclo na zona de operação. Ponto de partida de toda a sequência do manipulador.'},
+  {t:'%MW1:X3 — Botão Reset (DI19)',d:'Símbolo: RESET. Endereço Modbus: 40002:3. Aciona retorno ao ponto de partida após parada de emergência. Peça deve ser solta apenas no ponto de partida.'},
+  {t:'%MW1:X4 — Botão Emergência (DI20)',d:'Símbolo: EMERG. Endereço Modbus: 40002:4. Para o ciclo imediatamente. Se peça estiver no ar, Vácuo PERMANECE ativo para evitar queda.'},
+  {t:'%MW2:X0 — C1 Eixo X (DO0)',d:'Saída digital. Desloca eixo X do manipulador de entrada. C1=1 avança X. C1=0 recua X. Símbolo: C1. Endereço Modbus: 40003:0.'},
+  {t:'%MW2:X1 — C2 Eixo Y (DO1)',d:'Saída digital. Desloca eixo Y do manipulador de entrada. C2=1 avança Y. C2=0 recua Y. Símbolo: C2. Endereço Modbus: 40003:1.'},
+  {t:'%MW2:X2 — C3 Eixo Z (DO2)',d:'Saída digital. Desloca eixo Z do manipulador de entrada. C3=1 desce Z. C3=0 sobe Z. Símbolo: C3. Endereço Modbus: 40003:2.'},
+  {t:'%MW2:X3 — V1 Ventosa (DO3)',d:'Saída digital. Aciona ventosa do manipulador de entrada. V1=1 liga sucção (segura peça). V1=0 desliga sucção (solta peça). Símbolo: V1. Endereço Modbus: 40003:3.'},
+  {t:'Diferença MW0 vs MW1 vs MW2',d:'%MW0 = sensores digitais de entrada (DI0–DI15, bits 0 a 15). %MW1 = sensores DI16–DI20 (bits X0–X4). %MW2 = saídas digitais DO0–DO11 (atuadores). %MW5 = atuador analógico (velocidade esteira).'},
+  {t:'Endereço Modbus vs EcoStruxure',d:'São dois formatos do mesmo endereço. Modbus: 40001:0 (registro:bit). EcoStruxure: %MW0:X0 (word:bit). Usados em contextos diferentes — Modbus para comunicação, EcoStruxure no programa.'},
+  {t:'Sensor Capacitivo (DI0)',d:'Detecta peça no slot de entrada independente do material. Usado na Melhoria 2. Se DI0=0, não há peça → ciclo não deve iniciar. Endereço: %MW0:X0.'},
+  {t:'Sensores Magnéticos (S1 a S6)',d:'Detectam posição dos cilindros pneumáticos através do campo magnético do pistão. Instalados no corpo do cilindro. Cada eixo tem dois: recuado e avançado. São as condições de transição da cascata.'},
+  {t:'Atuador analógico — %MW5 (AO0)',d:'Set de velocidade da esteira. Range: 0..255 (Simmaq) corresponde a 0..100%. Endereço Modbus: 40006. Único atuador analógico do sistema. Controla velocidade da esteira transportadora.'},
+]},
 ];
 
 /* ══════════════════════════════════════════════════════════
    SM-2 Algoritmo de repetição espaçada
 ══════════════════════════════════════════════════════════ */
 function sm2(card,q){
-  // q: 1=errei, 2=difícil, 3=bom, 4=fácil
-  let {interval:iv,repetitions:rep,easeFactor:ef}=card;
+  let{interval:iv,repetitions:rep,easeFactor:ef}=card;
   if(q===1){iv=1;rep=0;}
-  else if(q===2){iv=Math.max(1,iv);/* rep stays */}
-  else if(q===3){
-    if(rep===0)iv=1;else if(rep===1)iv=4;else iv=Math.round(iv*ef);
-    rep++;
-  }else{
-    if(rep===0)iv=3;else if(rep===1)iv=7;else iv=Math.round(iv*ef*1.3);
-    rep++;ef=Math.min(3,ef+0.1);
-  }
+  else if(q===2){iv=Math.max(1,iv);}
+  else if(q===3){if(rep===0)iv=1;else if(rep===1)iv=4;else iv=Math.round(iv*ef);rep++;}
+  else{if(rep===0)iv=3;else if(rep===1)iv=7;else iv=Math.round(iv*ef*1.3);rep++;ef=Math.min(3,ef+0.1);}
   return{...card,interval:iv,repetitions:rep,easeFactor:ef,
     nextReview:Date.now()+iv*864e5,lastReview:Date.now(),
     totalReviews:(card.totalReviews||0)+1,
@@ -410,7 +360,6 @@ const S={
   stats:{totalReviewed:0,studyDays:[],quizOk:0,quizTotal:0},
   cfg:{n8nUrl:'',apiKey:'',dailyGoal:20},
   syncStatus:'idle',
-  // screen sessions
   fc:{queue:[],idx:0,flipped:false,ok:0,tot:0},
   quiz:{q:null,opts:[],sel:null,score:0,tot:0,type:'term'},
   teach:{card:null,text:'',revealed:false,fb:null,loading:false},
@@ -419,22 +368,22 @@ const S={
 
 function loadS(){
   try{
-    const c=localStorage.getItem('clp4_cards');
+    const c=localStorage.getItem('clp5_cards');
     if(c)S.cards=JSON.parse(c);else initCards();
-    // add any missing cards on version bump
     const ids=new Set(S.cards.map(c=>c.id));
     BD.forEach(b=>b.cards.forEach((card,i)=>{
       const id=`${b.id}_${i}`;
       if(!ids.has(id))S.cards.push(mkCard(b,card,i));
     }));
-    const st=localStorage.getItem('clp4_stats');
+    const st=localStorage.getItem('clp5_stats');
     if(st)S.stats={...S.stats,...JSON.parse(st)};
-    const cf=localStorage.getItem('clp4_cfg');
+    const cf=localStorage.getItem('clp5_cfg');
     if(cf)S.cfg={...S.cfg,...JSON.parse(cf)};
   }catch(e){initCards();}
 }
 function mkCard(b,card,i){
   return{id:`${b.id}_${i}`,blockId:b.id,blockTitle:b.title,blockEmoji:b.emoji,
+    isNew:b.isNew||false,
     term:card.t,def:card.d,interval:0,repetitions:0,easeFactor:2.5,
     nextReview:Date.now(),lastReview:null,totalReviews:0,correctReviews:0};
 }
@@ -443,13 +392,10 @@ function initCards(){
   BD.forEach(b=>b.cards.forEach((card,i)=>S.cards.push(mkCard(b,card,i))));
   saveCards();
 }
-function saveCards(){try{localStorage.setItem('clp4_cards',JSON.stringify(S.cards));}catch(e){}}
-function saveStats(){try{localStorage.setItem('clp4_stats',JSON.stringify(S.stats));}catch(e){}}
-function saveCfg(){try{localStorage.setItem('clp4_cfg',JSON.stringify(S.cfg));}catch(e){}}
+function saveCards(){try{localStorage.setItem('clp5_cards',JSON.stringify(S.cards));}catch(e){}}
+function saveStats(){try{localStorage.setItem('clp5_stats',JSON.stringify(S.stats));}catch(e){}}
+function saveCfg(){try{localStorage.setItem('clp5_cfg',JSON.stringify(S.cfg));}catch(e){}}
 
-/* ══════════════════════════════════════════════════════════
-   COMPUTED
-══════════════════════════════════════════════════════════ */
 const now=()=>Date.now();
 const due=()=>S.cards.filter(c=>c.nextReview<=now());
 const mastered=()=>S.cards.filter(c=>c.repetitions>=3&&c.interval>=7);
@@ -468,34 +414,17 @@ function streak(){
   }
   return s;
 }
-
 function markStudyDay(){
   const today=new Date().toDateString();
   if(!S.stats.studyDays)S.stats.studyDays=[];
-  if(!S.stats.studyDays.includes(today)){
-    S.stats.studyDays.push(today);
-    if(S.stats.studyDays.length>365)S.stats.studyDays.shift();
-    saveStats();
-  }
+  if(!S.stats.studyDays.includes(today)){S.stats.studyDays.push(today);if(S.stats.studyDays.length>365)S.stats.studyDays.shift();saveStats();}
 }
 
-/* ══════════════════════════════════════════════════════════
-   DOM HELPERS
-══════════════════════════════════════════════════════════ */
 const $=id=>document.getElementById(id);
 function html(h){$('main').innerHTML=h;}
-function toast(msg,d=2200){
-  const t=$('toast');t.textContent=msg;t.classList.add('on');
-  setTimeout(()=>t.classList.remove('on'),d);
-}
-function shuffle(a){
-  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
-  return a;
-}
+function toast(msg,d=2200){const t=$('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),d);}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
-/* ══════════════════════════════════════════════════════════
-   NAVIGATION
-══════════════════════════════════════════════════════════ */
 function go(screen){
   document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.s===screen));
   render[screen]();
@@ -511,6 +440,8 @@ dash(){
   const str=streak();
   const qpct=S.stats.quizTotal>0?Math.round(S.stats.quizOk/S.stats.quizTotal*100):0;
   const mpct=Math.round(m/tot*100);
+  const newBlocks=BD.filter(b=>b.isNew);
+  const newCards=S.cards.filter(c=>c.isNew&&c.nextReview<=now()).length;
 
   const bprogress=BD.map(b=>{
     const cards=byBlock(b.id);
@@ -518,20 +449,11 @@ dash(){
     const pct=cards.length?Math.round(bm/cards.length*100):0;
     return`<div class="bprow">
       <span>${b.emoji}</span>
-      <span class="bplbl">${b.title}</span>
-      <div class="pbar" style="flex:1;margin:0">
-        <div class="pfill g" style="width:${pct}%"></div>
-      </div>
+      <span class="bplbl">${b.title}${b.isNew?'<span class="badge-new">NOVO</span>':''}</span>
+      <div class="pbar" style="flex:1;margin:0"><div class="pfill g" style="width:${pct}%"></div></div>
       <span class="bppct">${pct}%</span>
     </div>`;
   }).join('');
-
-  const syncEl=S.cfg.n8nUrl?`
-    <div class="card" style="display:flex;align-items:center;gap:8px;margin-top:0">
-      <span class="sdot ${S.syncStatus==='ok'?'ok':S.syncStatus==='err'?'err':S.syncStatus==='spin'?'spin':''}"></span>
-      <span style="font-size:11px;color:var(--text2);font-family:var(--mono);flex:1">SYNC N8N</span>
-      <button class="btn sec" style="width:auto;padding:5px 11px;font-size:11px" onclick="syncN8n()">↑ SYNC</button>
-    </div>`:'';
 
   $('hsub').textContent=`${tot} CARDS · ${BD.length} BLOCOS`;
 
@@ -543,6 +465,16 @@ dash(){
       <div class="sbox"><div class="sval">${str}</div><div class="slbl">Dias seguidos</div></div>
       <div class="sbox"><div class="sval">${qpct}%</div><div class="slbl">Acerto quiz</div></div>
     </div>
+
+    ${newCards>0?`<div class="card mb10" style="border-color:var(--green)">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:20px">🆕</span>
+        <div>
+          <div style="color:var(--green);font-size:12px;font-family:var(--mono);font-weight:700">NOVOS BLOCOS ADICIONADOS</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:2px">Manipulador XYZ · Cascata Elétrica · Mapeamento SIMMAQ — ${newCards} cards pendentes</div>
+        </div>
+      </div>
+    </div>`:''}
 
     <div class="card mb14">
       <div class="sec">▸ PROGRESSO TOTAL</div>
@@ -569,8 +501,6 @@ dash(){
       <div class="sec">▸ PROGRESSO POR BLOCO</div>
       ${bprogress}
     </div>
-
-    ${syncEl}
   `);
 },
 
@@ -587,6 +517,9 @@ fc(){
         <div class="es">Nenhum card pendente agora. O algoritmo vai trazer novos conforme o espaçamento.</div>
       </div>
       <button class="btn mb10" onclick="startFC(true)">⧉ Revisar todos os cards</button>
+      <button class="btn mb6" onclick="startFCBlock('xyz')">🦾 Revisar só: Manipulador XYZ</button>
+      <button class="btn mb6" onclick="startFCBlock('cascata')">⚡ Revisar só: Cascata Elétrica</button>
+      <button class="btn mb14" onclick="startFCBlock('mapa')">🗺️ Revisar só: Mapeamento SIMMAQ</button>
       <button class="btn" onclick="go('dash')">← Voltar ao painel</button>
     `);
     return;
@@ -601,9 +534,15 @@ function startFC(all){
   S.fc={queue:shuffle(pool),idx:0,flipped:false,ok:0,tot:0};
   renderCard();
 }
+function startFCBlock(blockId){
+  const pool=byBlock(blockId);
+  if(!pool.length){toast('Nenhum card neste bloco');return;}
+  S.fc={queue:shuffle([...pool]),idx:0,flipped:false,ok:0,tot:0};
+  renderCard();
+}
 
 function renderCard(){
-  const {queue,idx,flipped,ok,tot}=S.fc;
+  const{queue,idx,flipped,ok,tot}=S.fc;
   if(idx>=queue.length){renderFCDone();return;}
   const card=queue[idx];
   const pct=Math.round(idx/queue.length*100);
@@ -615,8 +554,8 @@ function renderCard(){
       <span style="font-family:var(--mono);font-size:10px;color:var(--text2)">${idx}/${queue.length}</span>
     </div>
     <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text2);font-family:var(--mono);margin-bottom:10px">
-      <span>${card.blockEmoji} ${card.blockTitle}</span>
-      <span>int:${card.interval}d · rep:${card.repetitions} · ef:${card.easeFactor.toFixed(1)}</span>
+      <span>${card.blockEmoji} ${card.blockTitle}${card.isNew?'<span class="badge-new">NOVO</span>':''}</span>
+      <span>int:${card.interval}d · rep:${card.repetitions}</span>
     </div>
 
     <div id="fc-wrap" onclick="flipCard()">
@@ -642,9 +581,7 @@ function renderCard(){
         <button class="rb rg" onclick="rate(3)"><span class="re">○</span>Bom</button>
         <button class="rb re2" onclick="rate(4)"><span class="re">★</span>Fácil</button>
       </div>
-      ${tot>0?`<div style="text-align:center;margin-top:8px;font-size:10px;color:var(--text2);font-family:var(--mono)">
-        sessão: ${ok}/${tot} corretos (${acc}%)
-      </div>`:''}
+      ${tot>0?`<div style="text-align:center;margin-top:8px;font-size:10px;color:var(--text2);font-family:var(--mono)">sessão: ${ok}/${tot} (${acc}%)</div>`:''}
     </div>
   `);
 }
@@ -652,10 +589,8 @@ function renderCard(){
 function flipCard(){
   if(S.fc.flipped)return;
   S.fc.flipped=true;
-  const c=document.querySelector('.fc');
-  if(c)c.classList.add('flip');
-  const r=$('rarea');
-  if(r){r.style.opacity='1';r.style.pointerEvents='auto';}
+  const c=document.querySelector('.fc');if(c)c.classList.add('flip');
+  const r=$('rarea');if(r){r.style.opacity='1';r.style.pointerEvents='auto';}
 }
 
 function rate(q){
@@ -671,7 +606,7 @@ function rate(q){
 }
 
 function renderFCDone(){
-  const {ok,tot}=S.fc;
+  const{ok,tot}=S.fc;
   const acc=tot>0?Math.round(ok/tot*100):0;
   html(`
     <div class="sumbox">
@@ -696,25 +631,15 @@ render.quiz=function(){
   const qpct=S.stats.quizTotal>0?Math.round(S.stats.quizOk/S.stats.quizTotal*100):0;
   html(`
     <div class="sec">▸ MODO QUIZ</div>
-    <div class="card mb14" style="text-align:center">
-      <div style="font-size:30px;margin-bottom:7px">◈</div>
-      <div style="color:var(--textbright);font-size:14px;margin-bottom:3px">Teste seus conhecimentos</div>
-      <div style="color:var(--text2);font-size:11px">Múltipla escolha · feedback imediato</div>
-    </div>
     <div class="card mb10">
       <div class="sec">TIPO DE QUESTÃO</div>
-      <button class="btn mb6" onclick="startQuiz('term')" style="text-align:left">
-        <div style="flex:1">
-          <div style="font-size:13px;font-weight:700">Termo → Definição</div>
-          <div style="font-size:10px;color:var(--text2)">Veja o termo, escolha a definição correta</div>
-        </div>
-      </button>
-      <button class="btn" onclick="startQuiz('def')" style="text-align:left">
-        <div style="flex:1">
-          <div style="font-size:13px;font-weight:700">Definição → Termo</div>
-          <div style="font-size:10px;color:var(--text2)">Leia a definição, identifique o termo correto</div>
-        </div>
-      </button>
+      <button class="btn mb6" onclick="startQuiz('term','all')">Termo → Definição (todos os blocos)</button>
+      <button class="btn mb6" onclick="startQuiz('def','all')">Definição → Termo (todos os blocos)</button>
+      <div style="height:1px;background:var(--border);margin:8px 0"></div>
+      <div style="font-size:10px;color:var(--green);font-family:var(--mono);margin-bottom:7px">▸ QUIZ DOS NOVOS BLOCOS</div>
+      <button class="btn suc mb6" onclick="startQuiz('term','xyz')">🦾 Quiz — Manipulador XYZ</button>
+      <button class="btn suc mb6" onclick="startQuiz('term','cascata')">⚡ Quiz — Cascata Elétrica</button>
+      <button class="btn suc" onclick="startQuiz('term','mapa')">🗺️ Quiz — Mapeamento SIMMAQ</button>
     </div>
     <div class="card" style="text-align:center">
       <div style="font-size:11px;color:var(--text2)">
@@ -725,13 +650,16 @@ render.quiz=function(){
   `);
 };
 
-function startQuiz(type){
-  S.quiz.type=type;S.quiz.score=0;S.quiz.tot=0;
+function startQuiz(type,blockFilter){
+  S.quiz.type=type;S.quiz.score=0;S.quiz.tot=0;S.quiz.blockFilter=blockFilter;
   nextQ();
 }
 
 function nextQ(){
-  const all=S.cards;
+  const all=S.quiz.blockFilter&&S.quiz.blockFilter!=='all'
+    ?S.cards.filter(c=>c.blockId===S.quiz.blockFilter)
+    :S.cards;
+  if(all.length<4){toast('Poucos cards neste bloco para quiz');render.quiz();return;}
   const correct=all[Math.floor(Math.random()*all.length)];
   const others=shuffle(all.filter(c=>c.id!==correct.id)).slice(0,3);
   S.quiz.q=correct;S.quiz.opts=shuffle([correct,...others]);S.quiz.sel=null;
@@ -739,7 +667,7 @@ function nextQ(){
 }
 
 function renderQ(){
-  const {q,opts,sel,score,tot,type}=S.quiz;
+  const{q,opts,sel,score,tot,type}=S.quiz;
   const pct=tot>0?Math.round(score/tot*100):0;
   const qtext=type==='term'?q.term:q.def;
   const qlbl=type==='term'?'QUAL É A DEFINIÇÃO?':'QUAL É O TERMO?';
@@ -767,9 +695,7 @@ function renderQ(){
     ${optHtml}
     ${sel!==null?`<button class="btn pri" onclick="nextQ()" style="margin-top:4px">Próxima →</button>`:''}
     <div style="text-align:center;margin-top:14px">
-      <button onclick="render.quiz()" style="background:none;border:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:var(--ui)">
-        Encerrar sessão
-      </button>
+      <button onclick="render.quiz()" style="background:none;border:none;color:var(--text2);font-size:11px;cursor:pointer;font-family:var(--ui)">Encerrar sessão</button>
     </div>
   `);
 }
@@ -780,8 +706,7 @@ function pickOpt(id){
   const ok=id===S.quiz.q.id;
   if(ok){S.quiz.score++;S.stats.quizOk=(S.stats.quizOk||0)+1;}
   S.stats.quizTotal=(S.stats.quizTotal||0)+1;
-  saveStats();
-  renderQ();
+  saveStats();renderQ();
   toast(ok?'✓ Correto!':'✕ Incorreto');
 }
 
@@ -790,7 +715,7 @@ function pickOpt(id){
 ══════════════════════════════════════════════════════════ */
 render.ref=function(){
   html(`
-    <input class="srch" type="text" placeholder="🔍 Buscar termo ou definição..."
+    <input class="srch" type="text" placeholder="🔍 Buscar termo, endereço, definição..."
       value="${S.ref.search||''}" oninput="searchRef(this.value)" id="rsearch">
     <div id="rcontent"></div>
   `);
@@ -810,7 +735,7 @@ function renderRefContent(){
     out+=`<div class="acc ${open?'open':''}" id="acc-${b.id}">
       <div class="acc-hdr" onclick="toggleAcc('${b.id}')">
         <span class="acc-em">${b.emoji}</span>
-        <span class="acc-title">${b.title}</span>
+        <span class="acc-title">${b.title}${b.isNew?'<span class="badge-new">NOVO</span>':''}</span>
         <span class="acc-cnt">${filtered.length}</span>
         <span class="acc-chev">▾</span>
       </div>
@@ -826,10 +751,8 @@ function renderRefContent(){
 }
 
 function hl(text,srch){
-  return text.replace(new RegExp(`(${srch.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi'),
-    '<mark>$1</mark>');
+  return text.replace(new RegExp(`(${srch.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi'),'<mark>$1</mark>');
 }
-
 function toggleAcc(id){
   S.ref.expanded=S.ref.expanded===id?null:id;
   const el=document.getElementById(`acc-${id}`);
@@ -851,12 +774,12 @@ function renderTeach(){
   html(`
     <div class="sec">▸ MODO ENSINAR</div>
     <div class="teach-card">
-      <div class="teach-blk">${card.blockEmoji} ${card.blockTitle}</div>
+      <div class="teach-blk">${card.blockEmoji} ${card.blockTitle}${card.isNew?'<span class="badge-new">NOVO</span>':''}</div>
       <div class="teach-term">${card.term}</div>
       <div style="font-size:11px;color:var(--text2);margin-top:5px">Explique este conceito com suas próprias palavras</div>
     </div>
 
-    <textarea class="teach-ta" id="teach-in" placeholder="Escreva aqui sua explicação de '${card.term}'...">${text}</textarea>
+    <textarea class="teach-ta" id="teach-in" placeholder="Escreva aqui sua explicação...">${text}</textarea>
 
     ${!revealed?`
       <button class="btn pri mb6" onclick="submitTeach()">
@@ -865,21 +788,10 @@ function renderTeach(){
       <button class="btn mb14" onclick="revealTeach()">👁 Ver definição sem verificar</button>
     `:''}
 
-    ${revealed&&!fb?`
-      <div class="teach-res ref">
-        <div class="res-lbl" style="color:var(--amber)">▸ DEFINIÇÃO DE REFERÊNCIA</div>
-        ${card.def}
-      </div>
-    `:''}
-
-    ${fb?`
-      <div class="teach-res ${S.cfg.apiKey?'ai':'ref'}">
-        <div class="res-lbl" style="color:${S.cfg.apiKey?'var(--blue)':'var(--amber)'}">
-          ${S.cfg.apiKey?'▸ FEEDBACK IA':'▸ DEFINIÇÃO DE REFERÊNCIA'}
-        </div>
-        ${fb}
-      </div>
-    `:''}
+    ${fb?`<div class="teach-res ${S.cfg.apiKey?'ai':'ref'}">
+      <div class="res-lbl" style="color:${S.cfg.apiKey?'var(--blue)':'var(--amber)'}">${S.cfg.apiKey?'▸ FEEDBACK IA':'▸ DEFINIÇÃO DE REFERÊNCIA'}</div>
+      ${fb}
+    </div>`:''}
 
     ${revealed?`<button class="btn pri mb6" onclick="render.teach()">→ Próximo conceito</button>`:''}
 
@@ -889,7 +801,7 @@ function renderTeach(){
   `);
 }
 
-function revealTeach(){S.teach.revealed=true;renderTeach();}
+function revealTeach(){S.teach.revealed=true;S.teach.fb=S.teach.card.def;renderTeach();}
 
 async function submitTeach(){
   const inp=$('teach-in');
@@ -902,29 +814,14 @@ async function submitTeach(){
     const{card}=S.teach;
     const r=await fetch('https://api.anthropic.com/v1/messages',{
       method:'POST',
-      headers:{
-        'Content-Type':'application/json',
-        'x-api-key':S.cfg.apiKey,
-        'anthropic-version':'2023-06-01',
-      },
-      body:JSON.stringify({
-        model:'claude-haiku-4-5-20251001',
-        max_tokens:300,
-        messages:[{role:'user',content:
-          `Você é professor de automação industrial. Conceito: "${card.term}"\n`+
-          `Definição correta: "${card.def}"\n`+
-          `Explicação do aluno: "${txt}"\n\n`+
-          `Dê feedback construtivo e encorajador em português brasileiro. `+
-          `Aponte o que acertou e o que pode melhorar. Máximo 80 palavras. Seja direto.`
-        }]
-      })
+      headers:{'Content-Type':'application/json','x-api-key':S.cfg.apiKey,'anthropic-version':'2023-06-01'},
+      body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:300,messages:[{role:'user',content:
+        `Você é professor de automação industrial. Conceito: "${card.term}"\nDefinição correta: "${card.def}"\nExplicação do aluno: "${txt}"\n\nDê feedback construtivo em português brasileiro. Aponte o que acertou e o que melhorar. Máximo 80 palavras.`
+      }]})
     });
     const data=await r.json();
     S.teach.fb=data.content?.[0]?.text||card.def;
-  }catch(e){
-    S.teach.fb=S.teach.card.def;
-    toast('IA indisponível — exibindo definição de referência');
-  }
+  }catch(e){S.teach.fb=S.teach.card.def;toast('IA indisponível — exibindo definição');}
   S.teach.loading=false;renderTeach();
 }
 
@@ -934,23 +831,12 @@ async function submitTeach(){
 render.cfg=function(){
   $('hsub').textContent='CONFIGURAÇÕES';
   html(`
-    <div class="sec">▸ INTEGRAÇÃO N8N → GOOGLE SHEETS</div>
-    <div class="card mb10">
-      <label class="slabel">URL do Webhook N8N</label>
-      <input class="sinput" id="cn8n" type="url" placeholder="https://seu-n8n.app/webhook/..." value="${S.cfg.n8nUrl}">
-      <div style="font-size:10px;color:var(--text2);margin-bottom:10px;line-height:1.5">
-        No N8N: Webhook → Google Sheets (append row). Cole a URL do webhook POST aqui.
-      </div>
-      <button class="btn sec mb6" onclick="testSync()">⟳ Testar sync agora</button>
-    </div>
-
     <div class="sec">▸ MODO ENSINAR COM IA (OPCIONAL)</div>
     <div class="card mb10">
       <label class="slabel">Chave API Anthropic</label>
       <input class="sinput" id="capi" type="password" placeholder="sk-ant-..." value="${S.cfg.apiKey}">
       <div style="font-size:10px;color:var(--text2);line-height:1.5">
         Ativa análise automática das suas explicações. Sem chave, exibe definição de referência.
-        ⚠ Use em arquivo local — não hospede com chave exposta.
       </div>
     </div>
 
@@ -968,66 +854,19 @@ render.cfg=function(){
 };
 
 function saveCfgUI(){
-  S.cfg.n8nUrl=($('cn8n')||{}).value||'';
   S.cfg.apiKey=($('capi')||{}).value||'';
   saveCfg();toast('✓ Configurações salvas');
 }
 
-async function testSync(){
-  saveCfgUI();
-  if(!S.cfg.n8nUrl){toast('Configure a URL do webhook N8N primeiro');return;}
-  toast('⟳ Enviando...');
-  await syncN8n();
-}
-
-async function syncN8n(){
-  if(!S.cfg.n8nUrl)return;
-  S.syncStatus='spin';
-  try{
-    await fetch(S.cfg.n8nUrl,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        timestamp:new Date().toISOString(),
-        totalCards:S.cards.length,
-        mastered:mastered().length,
-        due:due().length,
-        streak:streak(),
-        stats:S.stats,
-        cards:S.cards.map(c=>({
-          id:c.id,block:c.blockTitle,term:c.term,
-          interval:c.interval,repetitions:c.repetitions,
-          easeFactor:+c.easeFactor.toFixed(2),
-          nextReview:new Date(c.nextReview).toISOString(),
-          totalReviews:c.totalReviews||0,
-          correctReviews:c.correctReviews||0,
-          accuracy:c.totalReviews?Math.round(c.correctReviews/c.totalReviews*100):0,
-        }))
-      }),
-      mode:'no-cors',
-    });
-    S.syncStatus='ok';toast('✓ Dados enviados ao N8N');
-  }catch(e){
-    S.syncStatus='err';toast('✕ Erro no sync — verifique a URL');
-  }
-}
-
 function exportData(){
-  const blob=new Blob([JSON.stringify({
-    exported:new Date().toISOString(),
-    stats:S.stats,cards:S.cards
-  },null,2)],{type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download=`clp-estudo-${new Date().toISOString().slice(0,10)}.json`;
-  a.click();toast('✓ Arquivo exportado');
+  const blob=new Blob([JSON.stringify({exported:new Date().toISOString(),stats:S.stats,cards:S.cards},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`clp-estudo-${new Date().toISOString().slice(0,10)}.json`;a.click();toast('✓ Arquivo exportado');
 }
 
 function confirmReset(){
-  if(confirm('⚠ Resetar TODO o progresso? Os cards voltam ao início. Não é possível desfazer.')){
-    initCards();
-    S.stats={totalReviewed:0,studyDays:[],quizOk:0,quizTotal:0};
-    saveStats();toast('✓ Progresso resetado');go('dash');
+  if(confirm('⚠ Resetar TODO o progresso? Não é possível desfazer.')){
+    initCards();S.stats={totalReviewed:0,studyDays:[],quizOk:0,quizTotal:0};saveStats();toast('✓ Progresso resetado');go('dash');
   }
 }
 
